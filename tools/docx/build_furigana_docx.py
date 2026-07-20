@@ -5,10 +5,10 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DEPS = ROOT / "_docx_deps"
-if DEPS.exists():
-    sys.path.insert(0, str(DEPS))
+TOOL_DIR = Path(__file__).resolve().parent
+VENDOR_DIR = TOOL_DIR / "vendor"
+if VENDOR_DIR.is_dir():
+    sys.path.insert(0, str(VENDOR_DIR))
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -167,7 +167,7 @@ def add_markdown_line(doc: Document, line: str, kakasi):
     add_ruby_text(p, raw, kakasi, base_size=11, bold=False)
 
 
-def build(source: Path, output: Path, title_text: str = "GMO面接稿（ルビ付き）"):
+def build(source: Path, output: Path, title_text: str = "面接稿（ルビ付き）"):
     text = source.read_text(encoding="utf-8-sig")
     kakasi = pykakasi.kakasi()
 
@@ -193,10 +193,14 @@ def build(source: Path, output: Path, title_text: str = "GMO面接稿（ルビ�
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("source", type=Path)
-    parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--title", type=str, default="GMO面接稿（ルビ付き）")
+    parser = argparse.ArgumentParser(
+        description="Convert a Markdown interview script to a DOCX file with Japanese furigana."
+    )
+    parser.add_argument("source", type=Path, help="UTF-8 Markdown source file")
+    parser.add_argument("--out", type=Path, required=True, help="Output DOCX path")
+    parser.add_argument(
+        "--title", type=str, default="面接稿（ルビ付き）", help="Document title"
+    )
     args = parser.parse_args()
     build(args.source, args.out, title_text=args.title)
     print(args.out)

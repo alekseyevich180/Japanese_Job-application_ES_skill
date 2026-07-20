@@ -143,6 +143,13 @@ skills/
     SKILL.md
     agents/
     references/
+tools/
+  docx/
+    README.md
+    build_furigana_docx.py
+    convert_markdown_to_docx.ps1
+    requirements.txt
+    vendor/
 ```
 
 ## Optional Web Fetching
