@@ -27,6 +27,12 @@ PATTERNS = [
     ("vague_business", r"価値創出|シナジー|成長環境|グローバルな舞台"),
 ]
 
+SEMICONDUCTOR_PATTERNS = [
+    ("semiconductor_chinese_term", r"良率|制程|光刻|刻蚀|晶圆|调控|落地"),
+    ("semiconductor_generic_fit", r"半導体業界(?:の発展)?に貢献|最先端(?:の)?技術に魅力|高い技術力に魅力"),
+    ("semiconductor_vague_ai", r"AI(?:を|で)活用して(?:製造|開発|半導体)(?:を)?(?:革新|変革)"),
+]
+
 SENTENCE_SPLIT = re.compile(r"(?<=[。！？!?])|\n+")
 LEADING_MARKUP = re.compile(r"^\s*(?:[-*+]\s+|#{1,6}\s+|\d+[.)]\s+)?")
 JAPANESE = re.compile(r"[ぁ-んァ-ヶ一-龠]")
@@ -51,7 +57,7 @@ def line_number(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
-def lint(text: str) -> list[dict[str, object]]:
+def lint(text: str, *, semiconductor: bool = False) -> list[dict[str, object]]:
     findings: list[dict[str, object]] = []
     clean = visible_text(text)
 
@@ -65,6 +71,18 @@ def lint(text: str) -> list[dict[str, object]]:
                     "message": "文脈上、具体的な行動・理由・対象に置き換えられるか確認してください。",
                 }
             )
+
+    if semiconductor:
+        for category, pattern in SEMICONDUCTOR_PATTERNS:
+            for match in re.finditer(pattern, clean):
+                findings.append(
+                    {
+                        "category": category,
+                        "line": line_number(clean, match.start()),
+                        "text": match.group(0),
+                        "message": "半導体分野の自然な日本語または具体的な工程・製品・課題に置き換えられるか確認してください。",
+                    }
+                )
 
     sents = sentences(clean)
     for index, sentence in enumerate(sents, start=1):
@@ -139,6 +157,11 @@ def main() -> int:
     parser.add_argument("file", type=Path, help="UTF-8 text or Markdown draft")
     parser.add_argument("--json", action="store_true", help="output JSON")
     parser.add_argument("--limit", type=int, help="target character limit")
+    parser.add_argument(
+        "--semiconductor",
+        action="store_true",
+        help="enable semiconductor terminology and generic-fit review",
+    )
     args = parser.parse_args()
 
     try:
@@ -158,7 +181,7 @@ def main() -> int:
             "within_limit_raw": None if args.limit is None else raw_count <= args.limit,
             "within_limit_no_whitespace": None if args.limit is None else no_whitespace_count <= args.limit,
         },
-        "findings": lint(text),
+        "findings": lint(text, semiconductor=args.semiconductor),
         "note": "Findings are review prompts, not automatic errors.",
     }
 

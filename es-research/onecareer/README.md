@@ -59,9 +59,9 @@ Use the digest to identify common ES prompts, selection-stage keywords, career-p
 
 After reviewing `fetched\onecareer_digest.md`, update only generalizable guidance in:
 
-- `skills/japanese-es-writing/references/es-frameworks.md`
-- `skills/japanese-es-writing/references/japanese-style.md`
-- `skills/japanese-es-writing/references/company-tailoring.md`
+- `skills/japanese-es-writing/references/es/frameworks.md`
+- `skills/japanese-es-writing/references/es/japanese-style.md`
+- `skills/japanese-es-writing/references/company/tailoring.md`
 
 For 志望動機 and キャリアプラン, especially extract:
 

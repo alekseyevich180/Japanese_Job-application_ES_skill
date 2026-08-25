@@ -61,4 +61,4 @@ Check for:
 - Translationese such as unnecessary 「〜することができる」「〜という点で」「〜することによって」.
 - Long strings of modifiers before the noun and unclear demonstratives such as 「これ」「その」.
 
-For the full ES-specific naturalness workflow, read `natural-japanese-es.md`.
+For the ES adaptation, read `../workflows/natural-japanese-es.md`. For detailed generation constraints, translationese categories, readability principles, and revision decisions, follow `../workflows/naturalness-and-diagnosis.md` and the parent `SKILL.md`.

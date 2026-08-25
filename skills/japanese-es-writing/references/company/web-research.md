@@ -11,7 +11,7 @@ Only fetch content the user is allowed to access. Do not bypass CAPTCHA, paywall
 Use:
 
 ```bash
-python scripts/auth_fetch.py --config config.example.json --site example --url https://example.com/page --out fetched/example
+python <skill-root>/scripts/research/auth_fetch.py --config <skill-root>/scripts/research/config.example.json --site example --url https://example.com/page --out fetched/example
 ```
 
 The script supports:

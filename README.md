@@ -4,7 +4,7 @@ This project packages Codex skills for Japanese and English job-application writ
 
 Included skills:
 
-- `japanese-es-writing`: Japanese Entry Sheet writing for Japanese companies and foreign/global companies in Japan, with an integrated Natural Japanese drafting and lint pass.
+- `japanese-es-writing`: Japanese Entry Sheet writing for Japanese companies and foreign/global companies in Japan, with the complete vendored Natural Japanese inspection, diagnosis, readability, and style-profile capabilities plus an ES-specific lint layer.
 - `nature-polishing`: English polishing, restructuring, and Chinese-to-English rewriting support.
 - `nature-writing`: English structure drafting from claims, notes, and rough source material.
 
@@ -17,6 +17,7 @@ The main ES skill is designed for Chinese-speaking applicants who need help with
 - 面接想定問答
 - Chinese notes to natural Japanese ES prose
 - Company-specific rewriting for Japanese companies and foreign companies
+- Semiconductor devices, manufacturing, equipment, materials, inspection/test, packaging, EDA/TCAD, simulation, and manufacturing-AI applications
 - English application writing and polishing for foreign companies
 - Word-count reduction and polishing
 - User-authorized web page fetching for company research
@@ -55,6 +56,8 @@ $CODEX_HOME/skills/<skill-name>
 
 After installation, start a new Codex session. You can either name a skill explicitly or describe the task naturally. Naming the skill is useful when you want precise routing.
 
+The integrated Natural Japanese core uses [`uv`](https://docs.astral.sh/uv/) to load SudachiPy and its dictionary from the upstream scripts' inline dependency metadata. The ordinary ES-specific lint has no third-party Python dependency. Experimental semantic analysis is opt-in because its first run downloads a substantially larger model stack.
+
 ## Which Skill To Use
 
 | Task | Use this skill | Typical request |
@@ -62,6 +65,7 @@ After installation, start a new Codex session. You can either name a skill expli
 | Japanese ES for Japanese companies | `japanese-es-writing` | `用 japanese-es-writing 帮我写三菱商事的志望動機，400字以内。` |
 | Japanese ES for foreign/global companies in Japan | `japanese-es-writing` | `用 japanese-es-writing 帮我针对 Google Japan 的 software engineer 岗位改一版日语自己PR。` |
 | Chinese notes to natural Japanese ES | `japanese-es-writing` | `把这段中文经历改成日语ガクチカ，300字以内，语气适合日本就活。` |
+| Semiconductor company or technical role | `japanese-es-writing` | `根据我的ALD和第一性原理计算经历，写一版面向半导体设备公司的研究概要和志望動機。` |
 | English application draft from notes | `nature-writing` | `用 nature-writing 根据这些中文要点写一版英文 cover letter。` |
 | English ES / motivation statement structure | `nature-writing` | `用 nature-writing 帮我组织外企申请的英文 Why this company answer，200 words。` |
 | Polish existing English application text | `nature-polishing` | `用 nature-polishing 润色这段英文 personal statement，让它更自然、更职业。` |
@@ -80,6 +84,8 @@ Example:
 ```text
 用 japanese-es-writing 帮我把这段中文经历改成 400 字以内的日语ガクチカ。
 ```
+
+For semiconductor applications, also provide the target value-chain segment or company, recruiting role, research method, the phenomenon you studied, and one concrete result. The skill distinguishes device, manufacturing, equipment, materials, inspection/test, packaging, EDA/TCAD, simulation, and manufacturing-AI narratives instead of treating semiconductor work as one category.
 
 ### English Application Writing
 
@@ -134,10 +140,31 @@ skills/
   japanese-es-writing/
     SKILL.md
     agents/openai.yaml
+    THIRD_PARTY_NOTICES.md
     scripts/
-      es_lint.py
+      quality/
+        es_lint.py
+      research/
+        auth_fetch.py
+        config.example.json
     references/
-      natural-japanese-es.md
+      es/
+      company/
+      workflows/
+      semiconductor/
+        index.md
+        industry-map.md
+        roles-and-fit.md
+        terminology-ja-zh.md
+        es-playbook.md
+        source-notes/
+    vendor/
+      natural-japanese/
+        SKILL.md
+        LICENSE
+        assets/
+        references/
+        scripts/
   nature-polishing/
     SKILL.md
     references/
@@ -154,9 +181,15 @@ tools/
     vendor/
 ```
 
+## Integrated Natural Japanese Core
+
+`skills/japanese-es-writing/vendor/natural-japanese/` is an unmodified snapshot of [`coji/natural-japanese`](https://github.com/coji/natural-japanese) at the commit recorded in `UPSTREAM_COMMIT`. It retains the upstream skill instructions, writing constitution, diagnostic scoring, forbidden-pattern and translationese catalogs, readability references, style-profile template, lint/outline/terms/semantic/calibration scripts, and regression fixtures.
+
+The parent `japanese-es-writing` skill supplies the ES-specific routing and priority rules. In normal operation it combines the upstream morphology-aware lint with `scripts/quality/es_lint.py`; full and scoring modes progressively load the additional upstream tools and references. Semiconductor knowledge is routed through `references/semiconductor/index.md`, while the large author-provided source notes remain available without being loaded by default. Licensing and provenance are recorded in `skills/japanese-es-writing/THIRD_PARTY_NOTICES.md`.
+
 ## Optional Web Fetching
 
-The skill includes `skills/japanese-es-writing/scripts/auth_fetch.py` for fetching pages that the user is authorized to access. Users must configure their own account credentials through environment variables.
+The skill includes `skills/japanese-es-writing/scripts/research/auth_fetch.py` for fetching pages that the user is authorized to access. Users must configure their own account credentials through environment variables.
 
 For OneCareer ES and company-fit research, use the independent research module instead of putting browser collection inside a skill:
 
@@ -216,7 +249,7 @@ The agent-facing copy of this workflow is in:
 Copy and edit the example config:
 
 ```text
-skills/japanese-es-writing/scripts/config.example.json
+skills/japanese-es-writing/scripts/research/config.example.json
 ```
 
 Credentials must be set locally, not committed to GitHub.
@@ -240,7 +273,7 @@ export EXAMPLE_SESSION_COOKIE="name=value"
 Run:
 
 ```bash
-python skills/japanese-es-writing/scripts/auth_fetch.py --config skills/japanese-es-writing/scripts/config.example.json --site example --url https://example.com/page --out fetched/example
+python skills/japanese-es-writing/scripts/research/auth_fetch.py --config skills/japanese-es-writing/scripts/research/config.example.json --site example --url https://example.com/page --out fetched/example
 ```
 
 Use this only for pages the user is allowed to access. The script does not bypass CAPTCHA, paywalls, access controls, or rate limits.

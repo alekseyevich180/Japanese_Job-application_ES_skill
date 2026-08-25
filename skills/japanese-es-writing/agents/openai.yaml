@@ -1,4 +1,4 @@
 interface:
   display_name: "Japanese ES Writing"
-  short_description: "Write natural, evidence-based Japanese Entry Sheets"
-  default_prompt: "Help me write or revise a natural Japanese Entry Sheet and check it for translationese and AI-like phrasing."
+  short_description: "Natural Japanese ES, including semiconductor roles"
+  default_prompt: "Help me write or revise a natural Japanese Entry Sheet, tailor it to the company and role, and check technical terminology, translationese, and AI-like phrasing."

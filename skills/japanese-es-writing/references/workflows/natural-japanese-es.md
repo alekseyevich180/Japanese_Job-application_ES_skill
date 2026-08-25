@@ -1,6 +1,8 @@
 # Natural Japanese for Entry Sheets
 
-This guide adapts the design → drafting → inspection → convergence method of the `natural-japanese` skill to short Japanese Entry Sheets. ES content rules remain authoritative: preserve facts, answer the prompt, fit the company and role, and obey the form's character-count convention.
+This guide is the ES-specific adaptation layer for the complete vendored `natural-japanese` snapshot under the skill root's `vendor/natural-japanese/`. It does not replace the upstream writing constitution, diagnostic formula, readability catalog, or inspection scripts. ES content rules remain authoritative: preserve facts, answer the prompt, fit the company and role, and obey the form's character-count convention.
+
+Use the parent `SKILL.md` for mode selection and command paths. Load upstream references progressively from `vendor/natural-japanese/references/` when their corresponding findings or review modes require them.
 
 ## 1. Design Before Drafting
 
@@ -70,10 +72,10 @@ Shorter is not always clearer. Preserve the causal relation and the applicant's 
 
 ## 6. Inspection and Convergence
 
-For a saved draft, run:
+For a saved draft, run both the upstream Natural Japanese lint and the ES-specific supplement as directed by the parent `SKILL.md`. The ES-specific command is:
 
 ```text
-python skills/japanese-es-writing/scripts/es_lint.py draft.md --json
+python skills/japanese-es-writing/scripts/quality/es_lint.py draft.md --json
 ```
 
 If the platform gives a limit, add `--limit N`. The script reports both raw characters and characters excluding whitespace because application forms differ. Confirm the target form's rule rather than assuming one count.
