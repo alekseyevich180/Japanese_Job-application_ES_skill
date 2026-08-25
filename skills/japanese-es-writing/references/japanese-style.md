@@ -19,22 +19,22 @@ Avoid:
 - Translationese: 「私はこの経験から多くのことを学びました」without naming the learning.
 - Generic enthusiasm: 「非常に魅力を感じました」「深く共感しました」without a reason.
 
-## Natural Replacements
+## Avoid Mechanical Replacements
 
-Use these replacements when revising:
+Do not replace words from a fixed synonym table. Choose a verb that names the actual action or change. For example:
 
 ```text
-とても興味があります -> 強い関心を持っています
-勉強しました -> 学びを深めました / 知識を身につけました
-頑張りました -> 継続的に取り組みました / 改善を重ねました
-いい経験になりました -> [specific learning]を学びました
+とても興味があります -> [何を、なぜ志望するのか]を述べる
+勉強しました -> [調査した／実験した／設計した／検証した]など実際の行動を書く
+頑張りました -> [どの課題に、どう働きかけたか]を書く
+いい経験になりました -> [判断や行動がどう変わったか]を書く
 コミュニケーション能力 -> 相手の状況を踏まえて調整する力
 リーダーシップ -> 周囲を巻き込みながら前に進める力
 ```
 
 ## Sentence Control
 
-Keep one sentence to one main point. If a sentence has more than two clauses, split it.
+Keep one sentence to one main point. Clause count is a warning sign, not a mechanical rule: split a sentence when the subject-predicate relation or logical connection becomes hard to follow.
 
 Prefer:
 
@@ -57,3 +57,8 @@ Check for:
 - Unsupported claims.
 - Company name and industry accuracy.
 - Word or character limit.
+- Repeated endings, sentence openings, or claim-evidence-result molds.
+- Translationese such as unnecessary 「〜することができる」「〜という点で」「〜することによって」.
+- Long strings of modifiers before the noun and unclear demonstratives such as 「これ」「その」.
+
+For the full ES-specific naturalness workflow, read `natural-japanese-es.md`.

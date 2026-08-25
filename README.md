@@ -4,7 +4,7 @@ This project packages Codex skills for Japanese and English job-application writ
 
 Included skills:
 
-- `japanese-es-writing`: Japanese Entry Sheet writing for Japanese companies and foreign/global companies in Japan.
+- `japanese-es-writing`: Japanese Entry Sheet writing for Japanese companies and foreign/global companies in Japan, with an integrated Natural Japanese drafting and lint pass.
 - `nature-polishing`: English polishing, restructuring, and Chinese-to-English rewriting support.
 - `nature-writing`: English structure drafting from claims, notes, and rough source material.
 
@@ -135,7 +135,9 @@ skills/
     SKILL.md
     agents/openai.yaml
     scripts/
+      es_lint.py
     references/
+      natural-japanese-es.md
   nature-polishing/
     SKILL.md
     references/
