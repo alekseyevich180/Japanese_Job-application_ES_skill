@@ -2,6 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $ProjectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $SkillNames = @(
+    "company",
     "japanese-es-writing",
     "nature-polishing",
     "nature-writing"

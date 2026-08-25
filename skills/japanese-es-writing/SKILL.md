@@ -1,6 +1,6 @@
 ---
 name: japanese-es-writing
-description: Draft, revise, translate, diagnose, and tailor natural, evidence-based Japanese job-hunting Entry Sheets for Chinese-speaking applicants. Use for 志望動機, 自己PR, ガクチカ, 研究概要, キャリアプラン, 長所短所, 面接想定問答, character-limit editing, company and role fit, Chinese-to-Japanese conversion, AI-like or translationese removal, and science, engineering, R&D, manufacturing, semiconductor, IT, software, data, AI, and simulation roles.
+description: Draft, revise, translate, diagnose, and tailor natural, evidence-based Japanese job-hunting Entry Sheets for Chinese-speaking applicants. Use for 志望動機, 自己PR, ガクチカ, 研究概要, キャリアプラン, 長所短所, 面接想定問答, character-limit editing, company and role fit, Chinese-to-Japanese conversion, AI-like or translationese removal, naturalness scoring, and semiconductor applications covering devices, manufacturing, equipment, materials, inspection, test, packaging, EDA/TCAD, simulation, and manufacturing AI.
 ---
 
 # Japanese ES Writing
@@ -55,18 +55,6 @@ Load only the files required by the request.
 
 - `references/company/tailoring.md`: company, industry, and role differentiation.
 - `references/company/web-research.md`: official recruiting/product research, authorized fetching, and OneCareer handling.
-
-### Science, engineering, R&D, and IT applications
-
-When the target is a technical, R&D, manufacturing, equipment, process, quality, IT, software, data, AI, simulation, or technical-sales role, first read `references/science-engineering/index.md`. It routes to:
-
-- recurring prompt patterns observed across the user's completed applications;
-- role-specific evidence and writing logic;
-- industry-specific differentiation;
-- a company coverage map for the supplied application corpus;
-- source use rules for official pages, ONE CAREER, 就活会議, OpenWork, and other Japanese career sites.
-
-Treat the company map as a research index, not a current-fact database. Verify the current recruiting course, role title, product portfolio, strategy, and numerical claims before company-specific writing.
 
 ### Semiconductor applications
 

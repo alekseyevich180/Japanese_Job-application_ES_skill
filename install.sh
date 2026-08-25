@@ -5,6 +5,7 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CODEX_HOME_DIR="${CODEX_HOME:-$HOME/.codex}"
 TARGET_ROOT="$CODEX_HOME_DIR/skills"
 SKILL_NAMES=(
+  "company"
   "japanese-es-writing"
   "nature-polishing"
   "nature-writing"

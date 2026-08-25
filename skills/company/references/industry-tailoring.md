@@ -4,7 +4,7 @@ Use this file after identifying the actual role. Industry context changes which 
 
 ## Semiconductor, electronic materials, and components
 
-Route deeper work to `../semiconductor/index.md`.
+For deeper value-chain terminology and Japanese ES drafting, combine with the semiconductor references in `japanese-es-writing` when that skill is available. Keep this skill focused on company and role research.
 
 Differentiate device, equipment, material, component, inspection, and test companies. Connect research through a supported mechanism such as surface/interface, thin film, transport, heat, plasma, optics, sensing, reliability, yield, or data workflow.
 

@@ -4,6 +4,7 @@ This project packages Codex skills for Japanese and English job-application writ
 
 Included skills:
 
+- `company`: Company, role, prompt, and fit research for science and engineering applicants targeting technical, R&D, manufacturing, IT, data, AI, simulation, or technical-sales work.
 - `japanese-es-writing`: Japanese Entry Sheet writing for Japanese companies and foreign/global companies in Japan, with the complete vendored Natural Japanese inspection, diagnosis, readability, and style-profile capabilities plus an ES-specific lint layer.
 - `nature-polishing`: English polishing, restructuring, and Chinese-to-English rewriting support.
 - `nature-writing`: English structure drafting from claims, notes, and rough source material.
@@ -41,6 +42,7 @@ Manual install:
 Copy the needed directories under `skills/` into your Codex skills directory:
 
 ```text
+~/.codex/skills/company
 ~/.codex/skills/japanese-es-writing
 ~/.codex/skills/nature-polishing
 ~/.codex/skills/nature-writing
@@ -62,6 +64,8 @@ The integrated Natural Japanese core uses [`uv`](https://docs.astral.sh/uv/) to 
 
 | Task | Use this skill | Typical request |
 |---|---|---|
+| Science/engineering company and role research | `company` | `用 company 对比三家材料企业的研究开发职，并分析我的研究经历属于直接还是相邻匹配。` |
+| Technical ES strategy before Japanese drafting | `company` + `japanese-es-writing` | `先用 company 整理技术岗位匹配，再用 japanese-es-writing 写成400字日语志望動機。` |
 | Japanese ES for Japanese companies | `japanese-es-writing` | `用 japanese-es-writing 帮我写三菱商事的志望動機，400字以内。` |
 | Japanese ES for foreign/global companies in Japan | `japanese-es-writing` | `用 japanese-es-writing 帮我针对 Google Japan 的 software engineer 岗位改一版日语自己PR。` |
 | Chinese notes to natural Japanese ES | `japanese-es-writing` | `把这段中文经历改成日语ガクチカ，300字以内，语气适合日本就活。` |
@@ -72,6 +76,17 @@ The integrated Natural Japanese core uses [`uv`](https://docs.astral.sh/uv/) to 
 | Chinese draft to polished English | `nature-polishing` | `把这段中文申请理由改成英文，不要直译，适合外企申请。` |
 
 ## Recommended Workflows
+
+### Science and Engineering Company Research
+
+1. Use `company` to identify the exact technical role, work object, company distinction, and whether the applicant has direct, adjacent, or developmental fit.
+2. Use `japanese-es-writing` only when converting that strategy into a finished Japanese ES or checking naturalness.
+
+Example:
+
+```text
+先用 company 分析东京电子的工艺工程师岗位和我的表面反应研究如何连接，再用 japanese-es-writing 写成400字日语志望動機。
+```
 
 ### Japanese ES
 
@@ -137,6 +152,16 @@ es-research/
     onecareer_browser_fetch.py
     onecareer_es_digest.py
 skills/
+  company/
+    SKILL.md
+    agents/openai.yaml
+    references/
+      index.md
+      company-index.md
+      corpus-findings.md
+      role-playbooks.md
+      industry-tailoring.md
+      source-method.md
   japanese-es-writing/
     SKILL.md
     agents/openai.yaml

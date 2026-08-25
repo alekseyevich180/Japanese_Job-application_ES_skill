@@ -1,0 +1,4 @@
+interface:
+  display_name: "Company for Science ES"
+  short_description: "Company and role research for science and engineering ES"
+  default_prompt: "Use $company to research the target company and technical role, map my science or engineering evidence to the job, and design a company-specific ES strategy."
