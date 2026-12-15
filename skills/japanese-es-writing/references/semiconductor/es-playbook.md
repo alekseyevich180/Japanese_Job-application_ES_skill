@@ -2,27 +2,29 @@
 
 This playbook converts semiconductor knowledge into an application argument. It must not be used to decorate an ES with terminology.
 
-## 1. The Four-Link Argument
+## 1. The Company-Centered Four-Link Argument
 
-Build semiconductor 志望動機 with four links:
+Build semiconductor 志望動機 with the **company** at the center (focusing on 1–2 company-aligned selling points):
 
 ```text
-problem that matters in the target process/product
-→ verified company capability or role
-→ applicant evidence that transfers
-→ concrete contribution or learning direction
+verified business unit / product / process and problem that matters
+→ target role content and concrete role pain point (from official interviews, briefings, or user-supplied review notes)
+→ [optional, max 1 sentence] applicant evidence matched to the exact same stage (never vague 「研究経験を活かしたい」)
+→ post-joining action + collaborative closing (「〜の皆様と共に〜したいです」)
 ```
+
+Do not expand personal research details inside 志望動機; keep research depth for 研究概要 and interviews.
 
 Example logic, not reusable wording:
 
 ```text
-薄膜形成では表面反応と膜厚均一性の理解が重要
-→ target role develops deposition processes
-→ applicant analyzed adsorption/reaction and compared calculation with spectra
-→ use that model–experiment discipline to narrow process hypotheses
+中期経営計画で強化する成膜装置事業における薄膜形成と膜厚均一性の課題
+→ 顧客ごとのプロセス要求とスループットを両立させるプロセス開発職の難しさ
+→ [任意・1文以内] 吸着反応を実験と計算で照合した経験は、初期条件の仮説絞り込みに生かせる
+→ 入社後はプロセス開発担当として現場の皆様と共に成膜条件の最適化に取り組みたい
 ```
 
-The company link must come from current official sources. The applicant-evidence link must come from user-provided facts.
+The company link must come from current official sources. Never cite OpenWork or口コミ sites inside the ES, and never fabricate role pain points when evidence is missing. The applicant-evidence link must come from user-provided facts.
 
 ## 2. Segment-Specific Emphasis
 
@@ -166,8 +168,9 @@ Keep the plan tied to the role's actual career path verified from recruiting mat
 Remove the company name and ask:
 
 - Could this paragraph be sent unchanged to a competitor?
-- Does it identify a verified product, process, material, customer problem, or working model?
-- Does the applicant's evidence connect to that item through a scientific or operational mechanism?
+- Does it anchor in a verified business unit, `中期経営計画` priority, product, process, material, or customer problem rather than 「技術力が高い」 or 「業界をリードする」?
+- Does it reflect a real role pain point (when verified) and close with concrete post-joining work alongside the company's team?
+- Is the applicant side aligned to the same granularity in at most one concise sentence (or omitted in 志望動機), without falling back on 「研究経験を活かしたい」?
 
 If only values, global scale, growth, training, or “advanced technology” remain, the answer is not tailored.
 

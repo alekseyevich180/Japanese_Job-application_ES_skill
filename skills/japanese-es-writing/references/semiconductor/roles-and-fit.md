@@ -66,13 +66,13 @@ Use only patterns supported by the applicant's record.
 Before a company-specific semiconductor ES, establish:
 
 1. Value-chain position: device, fab, equipment, material, inspection, test, packaging, EDA, component, or automation.
-2. Specific product/process: one or two items verified from current official sources.
+2. Specific business unit and product/process: one or two items verified from current official sources (`中期経営計画`, IR, product/recruiting pages).
 3. Customer problem: yield, uniformity, contamination, throughput, reliability, power, heat, design cycle, or supply stability.
-4. Target role: exact recruiting title and expected work.
-5. Applicant evidence: one concrete project, action, result, or technical judgment.
-6. Transfer logic: which part transfers directly, which requires learning.
+4. Target role and verified role pain point: exact recruiting title, expected work, and concrete difficulties from official employee interviews, briefings, or user-supplied review insights (never fabricated, never citing review sites in ES).
+5. Culture cues: `求める人物像`, `行動指針`, or team values used to select which 1–2 selling points or episode facets to emphasize.
+6. Applicant evidence and granularity-matched transfer: one concrete project, action, result, or judgment, stating which exact stage transfers directly and which requires learning.
 
-If items 2 or 4 are missing, research before tailoring. If item 5 is missing, ask the applicant rather than inventing fit.
+If items 2 or 4 are missing, research (or ask the user for login-gated notes) before tailoring. If item 6 is missing, ask the applicant rather than inventing fit.
 
 ## 5. Fit Strength
 

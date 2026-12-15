@@ -94,6 +94,8 @@ Example:
 2. Provide company name, role, word or character limit, your experience, and the strength you want to show.
 3. Ask for a stricter version if the first draft is too generic or too long.
 
+Drafts follow default rules learned from a professional tutor's revisions of about 330 answers plus company-centered culture-match tailoring: 「、」 instead of 「・」 in lists, full names for material and reaction abbreviations, the research purpose in the first sentence, past tense for finished experiences, 「私は」 at most once per answer, varied closing verbs across one company's answers, subtraction to 1–2 company-aligned selling points, BU/process-anchored 志望動機 with verified role pain points and collaborative closings, and structured interview Q&A frameworks. The rules are in `references/es/revision-rules.md`, `references/es/openings-and-endings.md`, `references/es/frameworks.md`, and `references/company/tailoring.md`; `es_lint.py` flags most lintable issues for review.
+
 Example:
 
 ```text
@@ -174,6 +176,11 @@ skills/
         config.example.json
     references/
       es/
+        revision-rules.md
+        openings-and-endings.md
+        frameworks.md
+        japanese-style.md
+        output-patterns.md
       company/
       workflows/
       semiconductor/

@@ -29,6 +29,8 @@ For a semiconductor application, add `--semiconductor` to detect Chinese termino
 python <skill-root>/scripts/quality/es_lint.py <draft> --json --limit <N> --semiconductor
 ```
 
+The ES lint also checks the rules in `references/es/revision-rules.md` (中黒 lists, abbreviations without a full name, tense, particles, 「私は」 and 「ことができました」 counts per answer, repeated closings across answers, generic company praise, vague research transfer, and review-site citations). It treats each Japanese paragraph as one answer. Add `--single-answer` when one answer spans several paragraphs, and `--allow NAME,NAME` to skip company, product, or software names in `abbreviation_first_use`.
+
 Full review:
 
 ```text

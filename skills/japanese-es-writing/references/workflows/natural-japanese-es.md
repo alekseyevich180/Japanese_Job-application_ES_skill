@@ -8,17 +8,17 @@ Use the parent `SKILL.md` for mode selection and command paths. Load upstream re
 
 Write down three items before producing prose:
 
-1. The answer's main claim in one sentence.
-2. The episode, action, or fact that proves it.
-3. What the reader should understand about the applicant after reading.
+1. The answer's main claim in one sentence, narrowed to 1–2 company-aligned selling points (do subtraction; recruiters scan ES in seconds).
+2. The episode, action, or verified company fact that proves it.
+3. What the reader should understand about the applicant's fit after reading.
 
-For company-specific answers, add the precise company or role connection. If an answer still consists mainly of enthusiasm, values, or personality labels, the problem is missing evidence rather than wording.
+For `志望動機`, keep **the company** at the center: anchor in a specific business unit, product or process, verified role pain point, and post-joining work, keeping personal research to at most one granularity-matched sentence (or omitting it). If an answer still consists mainly of enthusiasm, values, or personality labels, the problem is missing evidence rather than wording.
 
 Use emphasis unevenly. Spend characters on the applicant's choice and action; compress routine background. A perfectly symmetric sequence of situation, task, action, result, and learning often sounds assembled. STAR is an evidence checklist, not a five-sentence template.
 
 ## 2. Drafting Constraints
 
-- Put the answer to the prompt in the first one or two sentences.
+- Put the answer to the prompt in the first one or two sentences. Research answers state the purpose first. Follow `../es/openings-and-endings.md` for the first and last sentences and `../es/revision-rules.md` for the default grammar and register rules.
 - Prefer concrete subjects and verbs: 「私は進捗表を作成した」 is clearer than 「進捗管理の改善が行われた」.
 - Keep the subject and predicate close enough to identify on first reading.
 - Give each sentence one main job, but do not split fluent Japanese merely to make sentences uniformly short.
@@ -48,7 +48,9 @@ These are suspicions, not forbidden words. Revise only when the expression is va
 
 - Generic enthusiasm: 「深く共感しました」「非常に魅力を感じています」.
 - Empty learning: 「多くのことを学びました」「貴重な経験となりました」.
+- AI-sounding words: 「不可欠」「多角的」「非常に重要」「培う」.
 - Inflated conclusions: 「大きく貢献できると確信しています」.
+- Claims stronger than the facts: 「確立した」「独創性を発揮した」「誰でも再現できる」.
 - Repeated contrast: 「単に〜ではなく、〜」「〜だけでなく、〜も」.
 - Repeated molds: every paragraph uses claim → reason → future, or three consecutive sentences begin with the same phrase.
 - Nominalized bullet-like prose: 「課題の特定。施策の実施。成果の創出。」.
@@ -80,6 +82,8 @@ python skills/japanese-es-writing/scripts/quality/es_lint.py draft.md --json
 
 If the platform gives a limit, add `--limit N`. The script reports both raw characters and characters excluding whitespace because application forms differ. Confirm the target form's rule rather than assuming one count.
 
+The script treats each Japanese paragraph as one answer and skips prompt headers and Chinese notes, so a whole company file can be checked at once; cross-answer findings such as `repeated_closing` need several answers in one file. Add `--single-answer` when one answer spans several paragraphs, and `--allow NAME,NAME` for company, product, or software names that should not be reported as abbreviations. `../es/revision-rules.md` maps each rule to its category.
+
 For each finding, decide one of:
 
 - Revise: the wording is genuinely vague, repetitive, translated, or hard to parse.
@@ -90,10 +94,13 @@ After revision, rerun the check once. Stop when no new material problem appears 
 ## 7. Final ES Checklist
 
 - The opening answers the exact prompt.
+- Subtraction was applied (1–2 company-aligned selling points, no kitchen-sink listing).
+- For 志望動機, the body stays company-centered (specific BU/product/process, verified role pain point when available, at most one granularity-matched sentence on personal research if any, and a collaborative closing).
 - The strongest evidence receives the most space.
 - Actions distinguish the applicant from the team as a whole.
-- Results do not exceed the supplied facts.
+- Results do not exceed the supplied facts, and no review sites (OpenWork/口コミ) are cited.
 - Company-specific language could not be pasted unchanged into a competitor's ES.
+- Episodes, target business unit, and selling points are consistent with any prior ES or interview script for the same company.
 - Abstract strengths are demonstrated by behavior.
 - No phrase exists only to sound formal, enthusiastic, or comprehensive.
 - Repeated subjects, endings, and sentence molds have been reviewed in context.

@@ -1,37 +1,50 @@
 # ES Frameworks
 
+For the wording of the first and last sentences of each prompt type, see `openings-and-endings.md`. For the default grammar, register and naturalness rules, see `revision-rules.md`. For company research, culture match, and role pain points, see `../company/tailoring.md`.
+
 ## 志望動機
+
+Keep **the company** at the center. Do subtraction: HR scans each ES in seconds, so focus on only 1–2 selling points that fit this company's business and culture, and cut everything else.
 
 Use this order:
 
-1. First sentence: state the reason for applying.
-2. Applicant background: connect personal experience, study, research, internship, project, or values.
-3. Company fit: point to business, role, product, technology, customers, mission, or working style.
-4. Future contribution: explain how the applicant will contribute after joining.
+1. **First sentence**: state the reason for applying anchored in a specific business unit, product, or process of this company.
+2. **Company and business anchor**: cite a concrete business unit strategy (e.g., a focus area in the `中期経営計画`), product, or process owned by the target role.
+3. **Role content and concrete pain point**: state what makes this role demanding, grounded in verified official employee interviews, briefings/roundtables, or user-supplied review insights (never fabricated, and never citing review sites).
+4. **Applicant link (optional, at most 1 sentence)**: if mentioning personal research or experience, keep it to one concise sentence matched to the exact same process/stage granularity; do not expand research details here (reserve research depth for 研究概要 and interviews).
+5. **Post-joining action and collaborative closing**: explain how the applicant wants to tackle that work/challenge and close with eagerness to work with the company's people (e.g., 「〜の皆様と共に〜したいです」).
 
 Avoid:
 
-- 「貴社の理念に共感しました」without evidence.
+- Expanding personal research details inside 志望動機.
+- Generic praise that fits competitors (「技術力が高い」「業界をリードする」「貴社の理念に共感しました」 without evidence).
+- Vague self-transfer disconnected from a specific stage (「研究経験を活かしたい」).
 - Only saying the company is famous, global, stable, or has good training.
-- A company paragraph that could be reused for competitors.
+- Citing OpenWork or口コミ sites in the ES, or fabricating unverified role pain points.
 
 Template:
 
 ```text
-私は、[自分の経験・関心]を通じて、[実現したいこと]に強い関心を持つようになりました。
-その中で、[会社の具体的な事業・強み]を通じて[社会・顧客・技術への価値]を生み出している貴社に魅力を感じています。
-入社後は、[自分の強み・専門性]を活かし、[職種・事業での貢献]に取り組みたいです。
+私は、貴社の[具体的な事業部・製品・工程]で[課題・取り組み]に携わりたいと考え、志望します。
+貴社は[中期経営計画の重点領域や具体的な製品・工程]に注力しており、[その点に惹かれた具体的理由]。
+一方、[職種]の業務では[社員インタビュー・説明会等から把握した具体的な難しさ・課題]が求められると認識しています。
+（任意・1文以内：[実験と計算を照合した経験など具体的な行動]は、[具体的な工程・段階]での原因切り分けに生かせると考えています。）
+入社後は[職種]として[具体的な工程・課題]に向き合い、[部署・現場]の皆様と共に[実現したい価値]に取り組みたいです。
 ```
 
+Keep 「私は」 in the first sentence only. The last sentence names a process, product, or role of this company plus who the applicant wants to work with, not 「貴社の発展」.
+
 ## 自己PR
+
+Focus on 1–2 selling points that match the company's `求める人物像` or `行動指針`.
 
 Use this order:
 
 1. Strength in one sentence.
 2. Situation where the strength was needed.
 3. Specific action taken by the applicant.
-4. Result and learning.
-5. How the strength will be used at the company.
+4. Result and concrete learning.
+5. How the strength will be used at a specific stage or role in the company.
 
 Good strengths for ES:
 
@@ -42,13 +55,17 @@ Good strengths for ES:
 
 ## ガクチカ
 
-Use STAR, but write it as natural ES prose:
+Use STAR as an evidence checklist, not a mechanical template, and write natural ES prose:
 
 - Situation: what was the context?
 - Task: what was difficult or required?
 - Action: what did the applicant do specifically?
 - Result: what changed?
-- Learning: what will the applicant carry forward?
+- Learning: what will the applicant carry forward? Name a concrete way of working, not 「多くのことを学びました」. When characters run short, keep the learning.
+
+Culture-match alignment: keep verified episodes fixed rather than inventing or swapping episodes per company; select which facet of the episode to emphasize based on the company's `求める人物像`, `行動指針`, or理念.
+
+Write the finished episode in the past tense (〜ようにしました、〜と感じました), not 〜ようにしています.
 
 Prefer concrete verbs:
 
@@ -63,21 +80,52 @@ Prefer concrete verbs:
 
 Use this order:
 
-1. Research theme in plain language.
+1. Research goal and theme in plain language, in the first sentence (what the research is for comes before the phenomenon).
 2. Why the research matters.
-3. Method or approach.
-4. Difficulty or originality.
+3. Method or approach. Compress instruments and process steps into one sentence: 「SEM、TEM、XRD、XPSなどで形状や表面状態を調べました」.
+4. Difficulty or what the applicant devised. Write 「工夫した」, not 「独創性を発揮した」 or 「確立した」, unless the facts support the stronger word.
 5. Result, current progress, or expected contribution.
 6. Skills gained that connect to work.
 
-For non-specialist recruiters, avoid dense technical terms unless the user asks for a technical version.
+For non-specialist recruiters, avoid dense technical terms unless the user asks for a technical version. Write the full name at the first use of a material, element, or reaction abbreviation: 「酸化亜鉛（ZnO）」「酸素発生反応（OER）」. Common instrument and process abbreviations (SEM, XPS, ALD) may stay as they are.
 
-## Interview Follow-Up
+## Interview Preparation & Follow-Up (面接想定問答)
 
-For each ES answer, prepare likely follow-up questions:
+When drafting or revising interview Q&A (`interview` operation), keep all facts, episodes, target business units, and selling points consistent with the submitted ES and any existing interview scripts—never swap or fabricate episodes. Even for quieter or introverted applicants, convey clear understanding of the company and genuine eagerness to work with the team.
 
-- なぜその会社でなければならないのか
-- その経験で最も苦労したことは何か
-- 周囲と意見が対立した時どうしたか
-- 失敗から何を学んだか
-- 入社後にどのように活かせるか
+### Structured Interview Categories
+
+1. **Personal Background / "Why" Questions (個人経歴・選択理由)**
+   - Scope: undergraduate major, research direction, graduate school, study abroad, university/lab choice.
+   - Target length: ~200–300 Japanese characters (~1 minute spoken).
+   - Rule: answer directly and stay strictly consistent with submitted ES and CV chronology.
+
+2. **Challenges / Difficulties (困難談・ガクチカ深掘り)**
+   - Fixed structure: `結論 → 困難 → 仮説 → 検証 → 行動 → 成果 → 学び`.
+   - Target length: ~400–500 Japanese characters (~2–3 minutes spoken).
+   - Rule: maintain distinct verified episodes across core themes (e.g., problem-solving, collaboration/leadership, care/responsibility/persistence, perseverance). Do not mix or invent episodes; instead, emphasize the facet that aligns with the target company's `求める人物像` and `行動指針`.
+
+3. **Research Explanation for Non-Specialists (研究内容説明)**
+   - Scope: explaining poster/PPT/research summary to non-specialist interviewers.
+   - Target length: ~2 minutes spoken.
+   - Rule: open with purpose and practical significance, explain the logic in plain Japanese, and avoid piling up jargon.
+
+4. **Company Motivation Spoken Flow (志望理由の口頭展開)**
+   - Customize per company in this order:
+     1. 業界理由 (why this industry)
+     2. 企業理由 (why this company and specific business unit)
+     3. 職種理由 (why this role, including awareness of role pain points)
+     4. 入社後にやりたいこと (tied to `中期経営計画` or verified business priorities)
+     5. キャリアプラン (realistic progression tied to the recruiting track)
+     6. 他社比較 (differentiate calmly; attribute any competitor or target-company weakness to external/structural factors objectively rather than disparaging companies)
+
+### Common Follow-Up Questions
+
+For each ES answer, prepare evidence-backed follow-ups:
+
+- なぜこの業界・この事業部・この会社でなければならないのか
+- この職種の難しさや泥臭い部分をどう捉えているか
+- その経験で最も苦労したことは何か、なぜその仮説を立てたのか
+- 周囲と意見が対立した時どう調整したか
+- 失敗から何を学び、次にどう行動を変えたか
+- 入社後にどの工程・場面で自分の経験を活かせるか

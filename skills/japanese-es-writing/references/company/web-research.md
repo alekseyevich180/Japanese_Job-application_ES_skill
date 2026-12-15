@@ -1,8 +1,20 @@
 # Web Research
 
-Use this reference when the user wants to fetch company pages, recruiting pages, or account-protected content for ES tailoring.
+Use this reference when the user wants to gather or verify company pages, `中期経営計画` / IR materials, recruiting pages, employee interviews, or account-protected content for ES tailoring. Complete company research *before* drafting company-specific ES or preparing interviews.
 
-## Boundary
+## Source Roles and Verification Boundary
+
+Separate sources by what they can support:
+
+- **Official primary sources** (company website, recruiting/JD pages, `中期経営計画`, IR reports, product pages, official employee interviews): authoritative for business units, strategy, products, processes, recruiting tracks, values (`求める人物像` / `行動指針`), and numerical facts. Verify time-sensitive claims here.
+- **Briefings and roundtables (説明会・座談会)**: strong source for role expectations, team atmosphere, and concrete daily challenges.
+- **Employee review sites (e.g., OpenWork)**: use **only** to understand real **role pain points** and workplace realities so 志望動機 reflects realistic challenges.
+  - Never cite OpenWork or口コミ sites as a source inside an ES.
+  - Never write unverified internal or confidential claims.
+  - OpenWork and similar sites require login; if inaccessible, ask the user to supply notes or excerpts. When evidence is missing, flag the gap and never fabricate role pain points or employee experiences.
+- **Prior company ES**: before drafting, check any previously submitted ES for the same company so the target business unit and selling points stay consistent.
+
+## Access Boundary
 
 Only fetch content the user is allowed to access. Do not bypass CAPTCHA, paywalls, IP blocks, login protections, robots restrictions, or website terms. If the site blocks automated access, ask the user to paste the relevant text or provide an exported page.
 
@@ -107,9 +119,9 @@ Never ask the user to commit credentials into `config.json`.
 
 ## Using Results In ES
 
-After fetching a page:
+After fetching or reviewing pages:
 
-1. Read the extracted `.txt` output.
-2. Identify company-specific facts: business area, role expectations, values, products, customer impact, and recruiting keywords.
-3. Connect facts to the applicant's concrete experience.
-4. Avoid copying website language directly into the ES.
+1. Read the extracted `.txt` output or official material.
+2. Identify company-specific facts: target business unit, `中期経営計画` priorities, products/processes, role expectations, real role pain points, and `求める人物像` / `行動指針`.
+3. Select only 1–2 company-aligned selling points and connect verified company facts to concrete post-joining action (keeping any self-link in 志望動機 to at most one granularity-matched sentence).
+4. Avoid copying website language directly into the ES, and never cite review sites or unverified internal details.
