@@ -1,6 +1,6 @@
 # ES Revision Rules
 
-These default rules come from a professional ES tutor's revisions of about 330 answers written by a Chinese-speaking doctoral applicant (2026-05 to 2026-12). Apply them whenever you write or revise an ES answer. Openings and endings by prompt type are in `openings-and-endings.md`.
+These default rules come from professional ES tutor revisions for Chinese-speaking applicants. Apply them whenever you write or revise an ES answer. Openings and endings by prompt type are in `openings-and-endings.md`.
 
 The rules are defaults, not a replacement table. Apply each one where it fits the sentence, and keep facts, necessary terms and the applicant's voice. The last column of each table names the `es_lint` category that flags the case for review; a dash means the rule needs human judgment.
 
@@ -9,7 +9,7 @@ The rules are defaults, not a replacement table. Apply each one where it fits th
 | Rule | Example | `es_lint` |
 | --- | --- | --- |
 | Separate listed items with 「、」, not 「・」. Use 「や」 when the list is not complete. Keep a 「・」 that is part of a company or job name, such as 技術販促・応用研究. | 材料、プロセス、評価 | `nakaguro_list` |
-| Write the full name first for abbreviations of materials, element symbols and reactions. Common instrument and process abbreviations such as SEM, XPS and ALD may stay as they are. | 酸化亜鉛（ZnO）、パラジウム（Pd）、酸素発生反応（OER） | `abbreviation_first_use` |
+| Write the full name first for abbreviations of materials, element symbols and reactions. Common instrument and process abbreviations such as SEM, XPS and ALD may stay as they are. | 二酸化ケイ素（SiO2）、窒化ガリウム（GaN）、酸素還元反応（ORR） | `abbreviation_first_use` |
 | In research prompts, the first sentence states the purpose: what the research solves and where it will be used. The phenomenon, method and result come after it. | see `openings-and-endings.md` | – |
 | The last one or two sentences do not repeat the body. Experience prompts end with a concrete way of working that was learned, never 「多くのことを学びました」. Company prompts end with a link to a specific process, product or role of that company. When characters run short, experience prompts keep the learning and company prompts keep the link. | see `openings-and-endings.md` | `empty_learning` |
 | Compress lists of instruments or process steps into one sentence, and spend the characters on the applicant's own judgment and action. | SEM、TEM、XRD、XPSなどで形状や表面状態を調べました。 | – |
@@ -28,7 +28,7 @@ The rules are defaults, not a replacement table. Apply each one where it fits th
 | Use 「〜につなげる」「〜に活かす」, not 「〜へつなげる」「〜へ活かす」. Use 「も」 for an addition. | 整合性も確認しました | `particle_ni` |
 | In written connections, use the continuative form instead of chaining 「〜て、〜て、」. | 〜を用い、〜し、 | `te_chain` |
 | Turn indirect questions into nouns. | なぜ〜のかを明らかにする → 〜理由を明らかにする | `indirect_question` |
-| Do not put a comma after a short subject or a short adverbial. Split a sentence of about 85 characters or more into two at a 「、」. | 私は研究でCOMSOLを… | `comma_after_short_subject`, `long_sentence` |
+| Do not put a comma after a short subject or a short adverbial. Split a sentence of about 85 characters or more into two at a 「、」. | 私は研究で数値解析を… | `comma_after_short_subject`, `long_sentence` |
 
 ## Register
 

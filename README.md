@@ -69,7 +69,7 @@ The integrated Natural Japanese core uses [`uv`](https://docs.astral.sh/uv/) to 
 | Japanese ES for Japanese companies | `japanese-es-writing` | `用 japanese-es-writing 帮我写三菱商事的志望動機，400字以内。` |
 | Japanese ES for foreign/global companies in Japan | `japanese-es-writing` | `用 japanese-es-writing 帮我针对 Google Japan 的 software engineer 岗位改一版日语自己PR。` |
 | Chinese notes to natural Japanese ES | `japanese-es-writing` | `把这段中文经历改成日语ガクチカ，300字以内，语气适合日本就活。` |
-| Semiconductor company or technical role | `japanese-es-writing` | `根据我的ALD和第一性原理计算经历，写一版面向半导体设备公司的研究概要和志望動機。` |
+| Semiconductor company or technical role | `japanese-es-writing` | `根据我的薄膜工艺和仿真研究经历，写一版面向半导体设备公司的研究概要和志望動機。` |
 | English application draft from notes | `nature-writing` | `用 nature-writing 根据这些中文要点写一版英文 cover letter。` |
 | English ES / motivation statement structure | `nature-writing` | `用 nature-writing 帮我组织外企申请的英文 Why this company answer，200 words。` |
 | Polish existing English application text | `nature-polishing` | `用 nature-polishing 润色这段英文 personal statement，让它更自然、更职业。` |
@@ -94,7 +94,7 @@ Example:
 2. Provide company name, role, word or character limit, your experience, and the strength you want to show.
 3. Ask for a stricter version if the first draft is too generic or too long.
 
-Drafts follow default rules learned from a professional tutor's revisions of about 330 answers plus company-centered culture-match tailoring: 「、」 instead of 「・」 in lists, full names for material and reaction abbreviations, the research purpose in the first sentence, past tense for finished experiences, 「私は」 at most once per answer, varied closing verbs across one company's answers, subtraction to 1–2 company-aligned selling points, BU/process-anchored 志望動機 with verified role pain points and collaborative closings, and structured interview Q&A frameworks. The rules are in `references/es/revision-rules.md`, `references/es/openings-and-endings.md`, `references/es/frameworks.md`, and `references/company/tailoring.md`; `es_lint.py` flags most lintable issues for review.
+Drafts follow default rules learned from professional ES tutor revisions plus company-centered culture-match tailoring: 「、」 instead of 「・」 in lists, full names for material and reaction abbreviations, the research purpose in the first sentence, past tense for finished experiences, 「私は」 at most once per answer, varied closing verbs across one company's answers, subtraction to 1–2 company-aligned selling points, BU/process-anchored 志望動機 with verified role pain points and collaborative closings, and structured interview Q&A frameworks. The rules are in `references/es/revision-rules.md`, `references/es/openings-and-endings.md`, `references/es/frameworks.md`, and `references/company/tailoring.md`; `es_lint.py` flags most lintable issues for review.
 
 Example:
 

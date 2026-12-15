@@ -135,7 +135,7 @@ ALLOWED_ABBREVIATIONS = {
 
 ABBREVIATION_TOKEN = re.compile(r"(?<![A-Za-z0-9])((?:[A-Z][a-z]?\d*){1,6})(?![A-Za-z0-9])")
 ABBREVIATION_MESSAGE = (
-    "材料名、元素記号、反応名の略称は初出で「酸化亜鉛（ZnO）」のように全称を書きます。"
+    "材料名、元素記号、反応名の略称は初出で「二酸化ケイ素（SiO2）」のように全称を書きます。"
     "社名、製品名、ソフト名、雑誌名なら問題ありません（--allow で除外できます）。"
 )
 

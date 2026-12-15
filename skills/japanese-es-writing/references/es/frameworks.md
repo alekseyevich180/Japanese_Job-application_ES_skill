@@ -87,7 +87,7 @@ Use this order:
 5. Result, current progress, or expected contribution.
 6. Skills gained that connect to work.
 
-For non-specialist recruiters, avoid dense technical terms unless the user asks for a technical version. Write the full name at the first use of a material, element, or reaction abbreviation: 「酸化亜鉛（ZnO）」「酸素発生反応（OER）」. Common instrument and process abbreviations (SEM, XPS, ALD) may stay as they are.
+For non-specialist recruiters, avoid dense technical terms unless the user asks for a technical version. Write the full name at the first use of a material, element, or reaction abbreviation: 「二酸化ケイ素（SiO2）」「酸素還元反応（ORR）」. Common instrument and process abbreviations (SEM, XPS, ALD) may stay as they are.
 
 ## Interview Preparation & Follow-Up (面接想定問答)
 

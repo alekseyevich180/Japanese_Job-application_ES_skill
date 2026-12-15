@@ -1,6 +1,6 @@
 # Openings and Endings
 
-These patterns come from a professional ES tutor's revisions of about 330 answers written by a Chinese-speaking doctoral applicant (2026-05 to 2026-12). The tutor changed openings and endings more often than any other part. Use them as defaults, not as fixed templates: the prompt and the facts decide the final wording. The other default rules from the same revisions are in `revision-rules.md`.
+These patterns come from professional ES tutor revisions for Chinese-speaking applicants. The tutor changed openings and endings more often than any other part. Use them as defaults, not as fixed templates: the prompt and the facts decide the final wording. The other default rules from the same revisions are in `revision-rules.md`.
 
 ## Openings
 
@@ -11,7 +11,7 @@ The first sentence answers the prompt directly. It repeats the prompt's key noun
 | 自己PR | 私の強みは、[具体的な力]です。 |
 | 強みが表れた経験 | 私の強みが表れたのは、[時期・場面]で[行動]した経験です。 |
 | 長所・短所 | 私の長所は、[具体的な力]点です。一方で短所は、[具体的な傾向]ことです。 |
-| 研究概要 | 私の研究は、[目的]に向け、[対象]で[現象]が起きる理由を明らかにすることです。／博士課程では、[目的]に向け、[テーマ]を研究しています。 |
+| 研究概要 | 私の研究は、[目的]に向け、[対象]で[現象]が起きる理由を明らかにすることです。／大学院では、[目的]に向け、[テーマ]を研究しています。 |
 | 研究の工夫 | 研究の中で工夫したのは、[手段]を[自作・導入]したことです。 |
 | ガクチカ | 学生時代に最も力を入れたのは、[活動]で[目標]に取り組んだことです。 |
 | 挫折・困難 | [時期]の[活動]で、[困難の内容]ことです。／[時期]の[活動]で、[困難]を経験しました。 |
@@ -101,8 +101,8 @@ A habit the applicant still keeps may use 「〜ています」. Name the habit,
 ## Before and After (anonymized)
 
 ```text
-Before: 独創性を発揮した点は、表面の計算モデルを自動で作るライブラリを自作したことです。
-After:  研究の中で工夫したのは、材料表面の計算モデルを自動生成するライブラリを自作したことです。
+Before: 独創性を発揮した点は、測定データの前処理を自動で行うツールを自作したことです。
+After:  研究の中で工夫したのは、測定データの前処理を自動化するツールを自作したことです。
 
 Before: [現象の説明]を研究しています。…この経験から、複雑な課題も要素に分けて検証を重ねれば解決できると学びました。
 After:  [応用目的]に向け、[現象]を研究しています。…この経験を通じ、結果が出ないときほど原因を分けて考え、検証を重ねることの大切さを学びました。

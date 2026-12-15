@@ -13,7 +13,7 @@ Load only the relevant files. An ordinary non-semiconductor ES must not load thi
 
 ## Source Notes
 
-The four Chinese documents under `source-notes/` are author-provided background material retained for traceability:
+The four Chinese documents under `source-notes/` are background reference material retained for lookup:
 
 - `industry-overview-zh.md`: broad value-chain, process, product, cycle, and job overview.
 - `japan-company-map-zh.md`: equipment/material/company map organized by process.
@@ -26,4 +26,4 @@ Do not load all source notes by default. Search them for a specific process, com
 
 Treat stable technical concepts as background knowledge. Treat market size, market share, forecasts, acquisitions, product portfolios, corporate strategy, plant plans, recruiting requirements, and company names as time-sensitive. Before using those facts in a company-specific ES, verify them against current official company, recruiting, investor-relations, or product pages.
 
-The source notes include personal-background examples. Use them only if the current applicant actually supplied matching experience. Never assume every applicant has DFT, MD, MLIP, ALD, XPS, ZnO, Python, Linux, HPC, AI Agent, database, or knowledge-graph experience.
+Examples in these references illustrate typical science and engineering backgrounds. Use them only when the current applicant actually supplied matching experience; never assume an applicant has any specific simulation, material, instrument, or software background.

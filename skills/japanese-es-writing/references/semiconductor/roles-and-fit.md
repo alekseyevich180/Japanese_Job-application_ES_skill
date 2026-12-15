@@ -56,9 +56,9 @@ Use only patterns supported by the applicant's record.
 | MLIP／機械学習ポテンシャル | larger-scale and longer-time atomistic simulation with validated accuracy | saying “AI solves material development” without validation data |
 | ALD/CVD experience | precursor adsorption, ligand removal, nucleation, conformality, process window | claiming experience with every deposition tool or chemistry |
 | XPS/FT-IR/GC-MS | chemical state, bonding, surface species, reaction products | claiming electrical performance without electrical measurement |
-| Oxide/ZnO research | surface adsorption, defects, sensors, oxide interfaces | presenting it as advanced logic design experience |
+| Oxide semiconductor / sensor research | surface adsorption, defects, sensors, oxide interfaces | presenting it as advanced logic design experience |
 | Python/data analysis | repeatable preprocessing, visualization, anomaly or trend discovery | saying “manufacturing AI” without equipment/process variables |
-| AI Agent/database | workflow automation, traceability, knowledge reuse, reproducibility | claiming autonomous process control without deployment evidence |
+| Workflow automation / database | workflow automation, traceability, knowledge reuse, reproducibility | claiming autonomous process control without deployment evidence |
 | Team/project experience | requirement alignment, experiment planning, failure recovery | replacing technical evidence with generic communication claims |
 
 ## 4. Company-Role Research Card
