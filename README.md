@@ -4,7 +4,7 @@ This project packages **Agent Skills** (`skills/`) and a **three-role ES Subagen
 
 ## Included Agents (`.claude/agents/`)
 
-For high-stakes ES submissions, separate research, drafting, and adversarial review across least-privilege subagents:
+For important ES submissions, split research, drafting, and recruiter review across least-privilege subagents:
 
 ```text
 [es-researcher] (read-only)  -->  Company & Culture Fit Brief
@@ -16,9 +16,9 @@ For high-stakes ES submissions, separate research, drafting, and adversarial rev
 [es-reviewer]   (read-only)  -->  PASS/REVISE Verdict + 面接深掘り質問
 ```
 
-- `es-researcher`: Read-only company & culture researcher. Checks prior same-company ES, verifies official primary sources (`中期経営計画`, IR, products, JDs, official interviews), isolates review-site insights as unquoted pain-point hypotheses, and outputs a structured **Company & Culture Fit Brief**.
-- `es-writer`: ES drafter and naturalness editor. Runs `Design Brief → Draft → Lint (natural-japanese + es_lint.py) → Decision Ledger → Two-Pass Self-Audit` under strict factual fidelity and company-centered tailoring.
-- `es-reviewer`: Read-only adversarial Japanese HR recruiter and hiring manager. Audits drafts on 5 axes (5-second scan, Competitor-Swap Test, company-centering & granularity, factual integrity, naturalness/false-positive discipline) and generates 3–5 sharp `面接深掘り質問`.
+- `es-researcher`: Read-only company and culture researcher. Checks prior same-company ES, verifies official primary sources (`中期経営計画`, IR, products, JDs, official interviews), isolates review-site insights as unquoted pain-point hypotheses, and outputs a structured **Company & Culture Fit Brief**.
+- `es-writer`: ES drafter and line editor. Runs `Design Brief -> Draft -> Lint (natural-japanese + es_lint.py) -> Decision Ledger -> Two-Pass Check` under factual fidelity, company-centered tailoring, and natural Japanese cadence.
+- `es-reviewer`: Read-only Japanese HR recruiter and hiring manager. Audits drafts on 5 axes (5-second scan, Competitor-Swap Test, company-centering and granularity, factual integrity, naturalness/cadence) and generates 3–5 sharp `面接深掘り質問`.
 
 ## Included Skills (`skills/`)
 
