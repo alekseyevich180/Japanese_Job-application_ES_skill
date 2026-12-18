@@ -1,162 +1,129 @@
 ---
 name: japanese-es-writing
-description: Draft, revise, translate, diagnose, and tailor natural, evidence-based Japanese job-hunting Entry Sheets for Chinese-speaking applicants. Use for 志望動機, 自己PR, ガクチカ, 研究概要, キャリアプラン, 長所短所, 面接想定問答, character-limit editing, company and role fit, Chinese-to-Japanese conversion, AI-like or translationese removal, naturalness scoring, and semiconductor applications covering devices, manufacturing, equipment, materials, inspection, test, packaging, EDA/TCAD, simulation, and manufacturing AI.
+description: Drafts, revises, tailors, scores, and interview-tests natural, evidence-based Japanese Entry Sheets (ES) for Chinese-speaking applicants. Use when writing or editing 志望動機, 自己PR, ガクチカ, 研究概要, キャリアプラン, 長所短所, or 面接想定問答, converting Chinese notes into natural Japanese ES prose, tightening character limits, removing AI-like phrasing or translationese, scoring naturalness, or tailoring applications for semiconductor and engineering roles.
+argument-hint: "[write|revise|tailor|score|interview] [quick|full|exp] [prompt, file, or notes]"
+license: MIT
 ---
 
 # Japanese ES Writing
 
-Write truthful, company-specific Entry Sheets that are clear on first reading, show genuine culture and role fit (`カルチャーマッチ`) in terms the company recognizes, and sound plausible when spoken in an interview. Combine ES content design with the vendored Natural Japanese workflow: design → draft → deterministic inspection → contextual judgment → convergence.
+Produce truthful, company-specific Japanese Entry Sheets that pass a 5-second recruiter scan, demonstrate culture and role fit (`カルチャーマッチ`), and hold up under oral interview follow-ups.
+
+## Design Philosophy
+
+1. **Mechanical detection, contextual judgment (`検出は機械、判断はAI`)**: run deterministic linters to surface suspects, then judge each finding in context (`revise` vs `keep`). Never chase zero findings.
+2. **Generation-time constraints beat post-hoc scrubbing (`事後修正より生成時制約`)**: lock the claim, company anchor, and evidence before writing prose.
+
+## What to Protect (Strict Precedence)
+
+When constraints conflict, enforce them in this order:
+
+1. **Factual fidelity & claim strength**: never invent awards, numbers, roles, products, company strategies, or role pain points; never inflate certainty (`工夫した` ≠ `確立した`). If evidence is thin, name the gap instead of decorating it.
+2. **Exact prompt & character limit**: answer the prompt in sentences 1–2 (purpose first for research prompts) and obey the form's counting convention.
+3. **Company & culture fit (`カルチャーマッチ`)**: keep `志望動機` company-centered, apply subtraction (1–2 company-aligned selling points), align company/applicant granularity, and stay consistent with prior same-company ES or interview notes.
+4. **Applicant voice & false-positive guards**: preserve verified terminology, deliberate contrasts, and any user-provided `style-profile.md`. Matching the applicant's authentic voice outranks generic style scrubbing.
 
 ## Resolve Paths
 
-Resolve `<skill-root>` as the directory containing this `SKILL.md`; do not assume the current working directory.
+Resolve `<skill-root>` as the directory containing this `SKILL.md`; never assume the current working directory.
 
 - ES references: `<skill-root>/references/`
-- Natural Japanese upstream snapshot: `<skill-root>/vendor/natural-japanese/`
-- ES lint: `<skill-root>/scripts/quality/es_lint.py`
+- Upstream Natural Japanese core: `<skill-root>/vendor/natural-japanese/`
+- ES linter: `<skill-root>/scripts/quality/es_lint.py`
 - Authorized web helper: `<skill-root>/scripts/research/auth_fetch.py`
 
-## Identify the Task
+## Invocation Contract
 
-Operations:
+### Operations
 
-- `write`: draft from notes or convert Chinese material into Japanese.
-- `revise`: improve an existing answer without changing its facts or voice.
-- `tailor`: connect an answer to a verified company, role, product, or technical problem.
-- `score`: diagnose naturalness without rewriting.
-- `interview`: derive likely follow-up questions and answer evidence from the ES.
+- `write`: draft from notes or convert Chinese material into Japanese ES prose.
+- `revise`: tighten an existing draft without altering facts, claim strength, or voice.
+- `tailor`: anchor an answer to a verified business unit, product/process, role pain point, and company culture.
+- `score`: diagnose naturalness without rewriting (read `vendor/natural-japanese/references/diagnose.md` first; never rewrite unless asked).
+- `interview`: derive structured oral answers and sharp follow-up questions from the ES.
 
-Modes:
+### Modes
 
-- `quick` is the default for one ordinary answer.
-- `full` is for several connected answers, an explicitly careful review, or a high-stakes submission.
-- `exp` is opt-in semantic analysis with a large first-use model download; explain the cost and obtain required network approval.
+- `quick` *(default)*: single ordinary answer. Design mentally, draft under constraints, run `es_lint.py` plus upstream `lint.py` (never skip lint even on short drafts), judge findings once, run the aloud & recruiter self-audit.
+- `full`: multi-answer company ES, explicitly thorough review, or high-stakes submission. Add `--reading-load`, `outline.py`, `terms.py`, cross-answer closing/opening checks, and full adversarial recruiter audit. Do not silently drop steps; offer `quick` if `full` is unnecessary.
+- `exp`: opt-in semantic flatness check (`semantic.py`). Warn about the ~1 GB first-run model download and obtain approval before running.
 
-Read `references/workflows/naturalness-and-diagnosis.md` for mode steps, commands, scoring, and convergence. If the user asks only for diagnosis or a score, do not rewrite unless separately requested.
-
-## Gather Only Material Information
-
-Ask only for missing facts that materially affect the answer: exact prompt, company, role, character limit and counting convention, concrete experience, the applicant's own action, result, intended strength, and company evidence. Proceed when enough information exists and state any consequential assumption briefly.
-
-Never invent awards, numbers, internships, leadership roles, research results, deployed systems, company facts, product names, or motivations. When evidence is weak, identify what is missing instead of covering the gap with formal language.
+See `references/workflows/naturalness-and-diagnosis.md` for exact CLI commands, `--baseline` diffing, and scoring rules.
 
 ## Route References Progressively
 
-Load only the files required by the request.
+Load only what the current request needs. Never load the entire `vendor/` or `source-notes/` directory by default.
 
-### ES content and presentation
+- **Every `write` / `revise`**: `references/es/revision-rules.md`, `references/es/openings-and-endings.md`, and `references/es/anti-patterns.md` (named Before/After patterns & false-positive guards).
+- **Prompt structure & interview prep**: `references/es/frameworks.md`.
+- **Company-specific & `tailor`**: `references/company/tailoring.md` and `references/company/web-research.md`.
+- **Chinese-to-Japanese conversion & tone**: `references/workflows/natural-japanese-es.md`, `references/es/japanese-style.md`, `references/es/output-patterns.md`.
+- **Semiconductor / engineering roles**: start at `references/semiconductor/index.md` and load only the routed files; search `source-notes/` only when curated references miss a specific process, device, or company.
+- **Upstream Natural Japanese**: load specific files from `vendor/natural-japanese/references/` only when a mode or lint finding calls for them.
 
-- `references/es/revision-rules.md`: default content, grammar, register, and naturalness rules learned from a professional tutor's revisions (「、」 instead of 「・」, full names for material abbreviations, past tense for finished experiences, 「私は」 at most once, no AI-sounding words), each mapped to an `es_lint` category. Read it for every `write` and `revise`.
-- `references/es/openings-and-endings.md`: first and last sentences by prompt type (purpose-first research openings, concrete-learning and company-link endings), learned from the same revisions. Read it whenever drafting or revising a full answer.
-- `references/es/frameworks.md`: 志望動機, 自己PR, ガクチカ, 研究概要, and interview structures.
-- `references/es/japanese-style.md`: baseline written tone and sentence control.
-- `references/es/output-patterns.md`: response formats, variants, and count presentation.
-- `references/workflows/natural-japanese-es.md`: Chinese-to-Japanese conversion and short-form ES naturalness.
+## Execution Pipeline (Design → Draft → Inspect → Audit)
 
-### Company tailoring and research
+### 1. Gather Material Facts & Check Consistency
 
-- `references/company/tailoring.md`: culture match, company-centered 志望動機, subtraction (1–2 selling points), BU/process anchoring, granularity alignment, and role pain points. Read it for every `tailor`, 志望動機, or company-specific draft.
-- `references/company/web-research.md`: official recruiting/IR/中期経営計画 research, review-site boundaries (never cite OpenWork/口コミ), authorized fetching, and OneCareer handling.
+Ask only for missing facts that materially change the answer: exact prompt, company, role, character limit and counting rule, concrete episode, applicant's own action, result, and company evidence.
 
-### Semiconductor applications
+Before drafting for a company, check any user-supplied or workspace prior ES, past answers, and interview notes for that company so target business unit, selling points, and episodes never contradict prior submissions. Reuse verified facts from other companies' ES without pasting company-mismatched claims.
 
-When the company, role, research, or prompt is semiconductor-related, first read `references/semiconductor/index.md`, then load only the relevant files it routes:
+### 2. Design Brief (Internal, Before Prose)
 
-- industry/value-chain reasoning;
-- role and evidence matching;
-- Japanese–Chinese technical terminology;
-- semiconductor-specific ES and interview construction.
+Lock four items before writing a single Japanese sentence:
 
-Do not load the four large `source-notes/` files by default. Search one only when a specific process, device, company, simulation domain, or material is missing from the curated references.
+1. **Direct answer** (sentences 1–2).
+2. **1–2 selling points** fitted to this company's business and culture (cut unrelated strengths; recruiters scan ES in seconds).
+3. **Concrete proof** (verified episode or company business unit, product/process, and role pain point).
+4. **Target closing** (concrete learning for experience prompts; post-joining action + collaborative attitude 「〜の皆様と共に〜したいです」 for `志望動機`).
 
-### Natural Japanese core
+Core content rules:
 
-Use the vendored core for generation constraints, deterministic inspection, readability, diagnosis, and style profiling. Read detailed upstream references only when the workflow or a finding calls for them; do not load the entire vendor directory.
+- **Company-centered `志望動機`**: build the body around the company's business unit, `中期経営計画` priority, product/process, verified role pain point, and post-joining work. Cap personal research at **one concise, granularity-matched sentence** (or omit it), leaving technical depth for 研究概要 and interviews.
+- **Granularity alignment**: pair a concrete business unit/process on the company side with a concrete stage/task on the applicant side—never 「技術力が高い」「業界をリードする」「研究経験を活かしたい」.
+- **Culture match without swapping episodes**: for ガクチカ, 失敗経験, and interviews, keep verified episodes fixed and select which facet to highlight based on `求める人物像` / `行動指針`.
+- **STAR is a checklist, not a 5-sentence mold**: spend characters on choices, judgments, and actions; compress routine background and instrument lists into one sentence.
 
-## Build the Answer
+### 3. Research & Source Boundaries
 
-Before drafting, establish internally:
+Complete company research before drafting or interview prep:
 
-1. The direct answer to the recruiting prompt.
-2. The 1–2 selling points that best fit this company's business and culture (do subtraction: recruiters scan each ES in seconds, so cut unrelated strengths and episodes).
-3. The concrete episode or verified company evidence that supports the answer.
-4. For company-specific prompts, the verified business unit, product or process, role pain point (if available), and collaborative contribution.
+- **Official primary sources** (company site, recruiting/JD, `中期経営計画`, IR, official employee interviews): authoritative for BUs, strategy, products, processes, and numbers.
+- **Briefings / roundtables & review sites (e.g., OpenWork)**: use only to understand real role pain points. **Never** cite review sites or口コミ in an ES, **never** include unverified internal claims, and **never** fabricate role pain points when login-gated—ask the user for notes instead.
+- **Authorized helpers**: run `scripts/research/auth_fetch.py` or `es-research/onecareer/` only with user-authorized access. Never bypass CAPTCHA, paywalls, logins, or rate limits, and never copy another candidate's ES.
 
-Core content principles:
+### 4. Semiconductor Guardrails (When Applicable)
 
-- **Company-centered 志望動機**: center the body on the company's specific business unit, strategy (`中期経営計画`), products or processes, real role pain points, and post-joining work. Do not expand personal research details in 志望動機—keep any self-link to at most one concise sentence matched to a concrete stage (or omit it), leaving research depth for 研究概要 and interviews. Close with concrete post-joining action and eagerness to work with the company's people (e.g., 「〜の皆様と共に〜したいです」).
-- **Granularity alignment**: anchor the company side to a concrete business unit, product, or process—never generic praise such as 「技術力が高い」 or 「業界をリードする」. Match the applicant side to the same granularity by naming the specific stage where the experience applies, never vague lines like 「研究経験を活かしたい」.
-- **Culture match without swapping facts**: Japanese recruiting evaluates whether the applicant's thinking and style fit the company (`カルチャーマッチ`), not just credentials or technical ability. For ガクチカ, 失敗経験, and interview prep, keep verified episodes fixed and choose which facet to emphasize based on the company's `求める人物像`, `行動指針`, or理念.
-- **Prior-material consistency**: before writing for a company, check any user-provided or workspace prior ES for the same company, past answers, and interview notes so episodes, target business unit, selling points, and facts stay consistent and never contradict prior submissions. Reuse verified facts from other companies' ES without pasting company-mismatched content.
+- Identify the company's actual value-chain position before arguing fit.
+- Connect experience via a concrete scientific or operational mechanism (surface reaction, interface, transport, plasma, optics, heat, reliability, yield, metrology, simulation, data workflow), not tool inventories (`DFT, MD, XPS, Python, COMSOL`).
+- Label transfer honestly (`direct` / `adjacent` / `developmental`) and state what still needs learning.
+- Use native Japanese industry terms (`歩留まり`, `成膜`, `リソグラフィ`, `エッチング`, `洗浄`, `検査・計測`, `前駆体`, `プロセスウィンドウ`); eliminate Chinese leakage (`良率`, `制程`, `光刻`, `刻蚀`, `调控`, `落地`).
 
-Use frameworks such as STAR as evidence checklists, not sentence templates. Spend characters on choices, actions, technical judgments, and results; compress routine background. Keep the applicant modest but not passive, and confident without unsupported certainty.
+### 5. Inspect, Decide & Adversarial Self-Audit
 
-Use this priority when constraints conflict:
-
-1. Factual fidelity and company accuracy.
-2. Answering the exact prompt.
-3. Character limit.
-4. Claim–evidence–contribution logic.
-5. Naturalness and readability.
-6. Stylistic variety.
-
-Default to Japanese output unless the user requests Chinese explanation. Add concise Chinese notes only when they explain structure, changes, terminology, or missing evidence.
-
-## Semiconductor-Specific Guardrails
-
-- Identify the company's actual value-chain position before describing fit.
-- Name a process, material, device, product function, customer problem, or role rather than praising 「高い技術力」 or 「最先端技術」.
-- Connect the applicant's experience through a scientific or operational mechanism: surface reaction, interface, transport, plasma, optics, heat, reliability, yield, metrology, simulation, data workflow, or another supported link.
-- Distinguish direct, adjacent, and developmental fit. State what transfers and what must still be learned.
-- Explain what a method enabled; do not inventory DFT, MD, MLIP, XPS, Python, TCAD, COMSOL, Ansys, or AI tools without a problem and result.
-- Use Japanese industry terms such as 歩留まり, 成膜, リソグラフィ, エッチング, 洗浄, 検査・計測, 前駆体, and プロセスウィンドウ. Do not leave Chinese terms such as 良率, 制程, 光刻, 刻蚀, 调控, or 落地 in Japanese prose.
-- Verify current product portfolios, strategies, recruiting titles, market claims, plant plans, and numerical data through primary sources before using them. Source notes are discovery aids, not final evidence.
+1. Run upstream `lint.py --genre business` and `scripts/quality/es_lint.py` (add `--semiconductor`, `--limit N`, `--single-answer`, or `--allow` as needed).
+2. Classify each material finding in a brief internal ledger: `revise` (vague, repetitive, translated, overclaimed, hard to parse) vs `keep` (accurate and natural in context).
+3. Run a final **Adversarial Recruiter Audit** before replying:
+   - *5-second scan*: are the direct answer and 1–2 selling points immediately clear?
+   - *Competitor swap*: remove the company name—could this be sent unchanged to a rival?
+   - *Anti-pattern pass*: check `references/es/anti-patterns.md` and ask: *"What still sounds like AI boilerplate or Chinese translationese?"*
+   - *Aloud check*: does this sound natural and defensible when spoken in a Japanese interview?
+4. Delete temporary lint JSONs or scratch drafts unless the user asked to keep them.
 
 ## Personal Style Profile
 
-If a user-specified `style-profile.md` exists, read it and preserve the applicant's vocabulary, viewpoint, and rhythm within ES conventions. Do not create one automatically.
-
-When explicitly asked to learn the user's style, use `vendor/natural-japanese/assets/style-profile-template.md` and analyze three to five representative samples. Record tendencies with uncertainty. Keep individual disliked expressions in the profile at the narrowest phrase level; never convert one user's preference into a universal ban.
-
-## Research and External Data
-
-Complete company research before drafting company-specific ES or preparing interviews; culture match depends on accurate company understanding.
-
-- **Official primary sources**: verify business units, strategies (`中期経営計画`), products, processes, recruiting roles, IR data, and official employee interviews against current official pages. Browse when current accuracy matters.
-- **Role pain points and review sites**: employee interviews, briefing/roundtable notes (説明会・座談会), and review sites (e.g., OpenWork) may be used to understand concrete role difficulties and workplace realities. Never cite review sites or口コミ inside an ES, and never write unverified internal claims. When a review site requires login, ask the user for notes or excerpts; when information is missing, flag the gap and never fabricate role pain points or employee experiences.
-- **Authorized helpers**: use `scripts/research/auth_fetch.py` only when the user requests fetching and supplies or agrees to configure authorized credentials. Use the independent `es-research/onecareer/` module for OneCareer collection. Never bypass CAPTCHA, paywalls, access controls, or rate limits, and never reproduce another candidate's ES verbatim.
-
-## Inspect and Converge
-
-Run both Natural Japanese and ES-specific lint as directed by `references/workflows/naturalness-and-diagnosis.md`. Findings are review targets, not automatic errors. Preserve concrete facts, necessary terminology, deliberate contrasts, and applicant-specific voice when they are justified.
-
-For semiconductor research summaries or technical roles, also use the upstream terminology extractor during full review. Check that the first occurrence of a specialist term is understandable to a general recruiter.
-
-## Final Quality Gate
-
-- The first one or two sentences answer the exact prompt; research answers state the purpose first.
-- The last one or two sentences give a concrete learning or a company-specific link, not a summary, and closing verbs vary across answers.
-- For 志望動機, the body stays company-centered (specific BU/product/process, verified role pain point when available, at most one granularity-matched sentence on personal research if any, and a collaborative closing such as 「〜の皆様と共に〜したいです」).
-- Subtraction was applied: each answer focuses on 1–2 company-aligned selling points rather than listing every strength.
-- Claims, episodes, target business unit, and selling points are consistent with any prior ES or interview notes for the same company.
-- The rules in `references/es/revision-rules.md` were applied: lists use 「、」 or 「や」, material and reaction abbreviations have a full name at first use, finished experiences are in the past tense, 「私は」 appears at most once, and claims do not exceed the facts.
-- The strongest evidence receives the most space.
-- The applicant's action is distinguishable from the team's action.
-- Results and company claims remain supported; no review sites (OpenWork/口コミ) are cited and no unverified internal claims or fabricated role pain points appear.
-- Company-specific text could not be pasted unchanged into a competitor's ES.
-- For semiconductor applications, the value-chain position, technical problem, role, and transfer mechanism are coherent.
-- Technical terms are correct, consistent, and no denser than the reader needs.
-- Translationese, repeated molds, nominalization, long modifiers, vague demonstratives, and monotonous endings were reviewed in context.
-- Character count follows the target form's convention.
-- The final answer sounds plausible in an interview.
+If a user-specified `style-profile.md` exists, read it and match its cadence and vocabulary within ES conventions. Do not auto-create one. When asked to build one, use `vendor/natural-japanese/assets/style-profile-template.md` on 3–5 samples, record tendencies with uncertainty, and keep avoided expressions at the narrowest phrase level.
 
 ## Output Defaults
 
-For drafting or revision, provide:
+Default to natural Japanese ES prose; add concise Chinese notes only when helpful for structure, rationale, terminology, or gaps.
 
-1. 完成稿 or 修正版
-2. Character count when relevant
-3. 改善ポイント or 主な修正点
-4. Material missing information, only when it would strengthen the answer
+For `write` / `revise` / `tailor`:
 
-For `score`, use the vendored diagnosis format instead.
+1. **完成稿** or **修正版**
+2. **文字数** (noting counting convention when a limit is given)
+3. **改善ポイント** or **主な修正点** (concise bullets)
+4. **不足情報・確認事項** *(only when missing facts materially weaken the answer)*
+
+For `score`, follow `vendor/natural-japanese/references/diagnose.md`.

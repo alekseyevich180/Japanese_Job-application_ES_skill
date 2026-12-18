@@ -1,11 +1,29 @@
-# Job Application Writing Codex Skills
+# Job Application Writing Skills & ES Agent Suite
 
-This project packages Codex skills for Japanese and English job-application writing.
+This project packages **Agent Skills** (`skills/`) and a **three-role ES Subagent Suite** (`.claude/agents/`) for Japanese and English job-application writing, compatible with Codex and Claude Code.
 
-Included skills:
+## Included Agents (`.claude/agents/`)
+
+For high-stakes ES submissions, separate research, drafting, and adversarial review across least-privilege subagents:
+
+```text
+[es-researcher] (read-only)  -->  Company & Culture Fit Brief
+        |
+        v
+[es-writer]     (edit/lint)  -->  ES Draft + Lint Decision Ledger
+        |
+        v
+[es-reviewer]   (read-only)  -->  PASS/REVISE Verdict + 面接深掘り質問
+```
+
+- `es-researcher`: Read-only company & culture researcher. Checks prior same-company ES, verifies official primary sources (`中期経営計画`, IR, products, JDs, official interviews), isolates review-site insights as unquoted pain-point hypotheses, and outputs a structured **Company & Culture Fit Brief**.
+- `es-writer`: ES drafter and naturalness editor. Runs `Design Brief → Draft → Lint (natural-japanese + es_lint.py) → Decision Ledger → Two-Pass Self-Audit` under strict factual fidelity and company-centered tailoring.
+- `es-reviewer`: Read-only adversarial Japanese HR recruiter and hiring manager. Audits drafts on 5 axes (5-second scan, Competitor-Swap Test, company-centering & granularity, factual integrity, naturalness/false-positive discipline) and generates 3–5 sharp `面接深掘り質問`.
+
+## Included Skills (`skills/`)
 
 - `company`: Company, role, prompt, and fit research for science and engineering applicants targeting technical, R&D, manufacturing, IT, data, AI, simulation, or technical-sales work.
-- `japanese-es-writing`: Japanese Entry Sheet writing for Japanese companies and foreign/global companies in Japan, with the complete vendored Natural Japanese inspection, diagnosis, readability, and style-profile capabilities plus an ES-specific lint layer.
+- `japanese-es-writing`: Japanese Entry Sheet writing for Japanese companies and foreign/global companies in Japan, combining ES anti-pattern guards, company-centered tailoring, an ES-specific lint layer, and the vendored Natural Japanese inspection, diagnosis, readability, and style-profile core.
 - `nature-polishing`: English polishing, restructuring, and Chinese-to-English rewriting support.
 - `nature-writing`: English structure drafting from claims, notes, and rough source material.
 
@@ -28,30 +46,40 @@ The main ES skill is designed for Chinese-speaking applicants who need help with
 Windows PowerShell:
 
 ```powershell
+# Codex skills (default)
 .\install.ps1
+
+# Claude Code skills + 3-role ES agents (~/.claude/skills and ~/.claude/agents)
+.\install.ps1 -Target claude
+
+# Both Codex and Claude Code
+.\install.ps1 -Target all
 ```
 
 macOS or Linux:
 
 ```bash
+# Codex skills (default)
 bash install.sh
+
+# Claude Code skills + 3-role ES agents
+bash install.sh --claude
+
+# Both Codex and Claude Code
+bash install.sh --all
 ```
+
+In Claude Code, opening this repository directly also auto-discovers `.claude/agents/es-{researcher,writer,reviewer}.md` at project scope.
 
 Manual install:
 
-Copy the needed directories under `skills/` into your Codex skills directory:
+Copy the needed directories under `skills/` into your Codex (`$CODEX_HOME/skills/`) or Claude (`~/.claude/skills/`) skills directory, and optionally copy `.claude/agents/*.md` into `~/.claude/agents/`:
 
 ```text
 ~/.codex/skills/company
 ~/.codex/skills/japanese-es-writing
 ~/.codex/skills/nature-polishing
 ~/.codex/skills/nature-writing
-```
-
-If `CODEX_HOME` is set, copy it into:
-
-```text
-$CODEX_HOME/skills/<skill-name>
 ```
 
 ## Use
@@ -94,7 +122,14 @@ Example:
 2. Provide company name, role, word or character limit, your experience, and the strength you want to show.
 3. Ask for a stricter version if the first draft is too generic or too long.
 
-Drafts follow default rules learned from professional ES tutor revisions plus company-centered culture-match tailoring: 「、」 instead of 「・」 in lists, full names for material and reaction abbreviations, the research purpose in the first sentence, past tense for finished experiences, 「私は」 at most once per answer, varied closing verbs across one company's answers, subtraction to 1–2 company-aligned selling points, BU/process-anchored 志望動機 with verified role pain points and collaborative closings, and structured interview Q&A frameworks. The rules are in `references/es/revision-rules.md`, `references/es/openings-and-endings.md`, `references/es/frameworks.md`, and `references/company/tailoring.md`; `es_lint.py` flags most lintable issues for review.
+Drafts follow default rules learned from professional ES tutor revisions plus company-centered culture-match tailoring: 「、」 instead of 「・」 in lists, full names for material and reaction abbreviations, the research purpose in the first sentence, past tense for finished experiences, 「私は」 at most once per answer, varied closing verbs across one company's answers, subtraction to 1–2 company-aligned selling points, BU/process-anchored 志望動機 with verified role pain points and collaborative closings, ES-specific anti-pattern Before/After guards, and structured interview Q&A frameworks. The rules are in `references/es/revision-rules.md`, `references/es/openings-and-endings.md`, `references/es/anti-patterns.md`, `references/es/frameworks.md`, and `references/company/tailoring.md`; `es_lint.py` flags most lintable issues for review.
+
+Invocation syntax (supported in skills that accept arguments):
+
+```text
+/japanese-es-writing [write|revise|tailor|score|interview] [quick|full|exp] [prompt, file, or notes]
+/company [map|compare|fit|prompt|strategy|research] [company, role, or notes]
+```
 
 Example:
 
@@ -147,6 +182,13 @@ For better results, include:
 ## Project Structure
 
 ```text
+.claude/
+  agents/
+    es-researcher.md
+    es-writer.md
+    es-reviewer.md
+.agents/
+  onecareer-es-research.md
 es-research/
   onecareer/
     README.md
@@ -176,6 +218,7 @@ skills/
         config.example.json
     references/
       es/
+        anti-patterns.md
         revision-rules.md
         openings-and-endings.md
         frameworks.md
