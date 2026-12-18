@@ -1,6 +1,8 @@
 ---
 name: nature-writing
-description: Draft, restructure, or plan English job-application prose for Chinese-speaking applicants from notes, claims, evidence, or Chinese drafts. Use when the user needs a new English foreign-company ES answer, cover letter, motivation statement, personal statement, career goals essay, role-fit answer, professional bio, research statement, or structured academic/research English draft.
+description: Drafts, restructures, or plans English job-application prose for Chinese-speaking applicants from notes, claims, evidence, or Chinese drafts. Use when the user needs a new English foreign-company ES answer, cover letter, motivation statement, personal statement, career goals essay, role-fit answer, professional bio, research statement, or structured academic/research English draft.
+argument-hint: "[application|research] [notes, Chinese draft, or outline]"
+license: MIT
 ---
 
 # English Application And Scientific Writing

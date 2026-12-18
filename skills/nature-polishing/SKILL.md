@@ -1,6 +1,8 @@
 ---
 name: nature-polishing
-description: Polish, restructure, or translate English job-application prose for Chinese-speaking applicants. Use when the user asks to improve or translate existing English or Chinese drafts for foreign-company ES answers, cover letters, motivation statements, personal statements, career goals, LinkedIn-style summaries, professional bios, concise role-fit answers, or academic/research English when publication-quality clarity is needed.
+description: Polishes, restructures, or translates English job-application prose for Chinese-speaking applicants. Use when the user asks to improve or translate existing English or Chinese drafts for foreign-company ES answers, cover letters, motivation statements, personal statements, career goals, LinkedIn-style summaries, professional bios, concise role-fit answers, or academic/research English when publication-quality clarity is needed.
+argument-hint: "[polish|shorten|translate] [draft text or file]"
+license: MIT
 ---
 
 # English Application And Academic Polishing

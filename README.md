@@ -254,6 +254,19 @@ tools/
     convert_markdown_to_docx.ps1
     requirements.txt
     vendor/
+scripts/
+  validate_repo.py
+tests/
+  test_es_lint.py
+```
+
+## Verification
+
+Run the zero-dependency repository validator and `es_lint.py` unit tests after editing skills, agents, or lint rules:
+
+```bash
+python scripts/validate_repo.py
+python -m unittest discover -s tests -v
 ```
 
 ## Integrated Natural Japanese Core

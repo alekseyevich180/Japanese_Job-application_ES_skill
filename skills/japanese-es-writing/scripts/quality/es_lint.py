@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+yu'yan#!/usr/bin/env python3
 """Lightweight, dependency-free review helper for Japanese Entry Sheets.
 
 Findings identify passages for human/AI review. They are not automatic errors.
@@ -106,6 +106,16 @@ RULE_PATTERNS = [
         "review_site_citation",
         r"OpenWork|オープンワーク|口コミ|クチコミ|就活会議|ワンキャリア|ONE\s*CAREER",
         "口コミサイトや就活サイトはES内の出典として書かず、未確認の内部情報も入れないでください。",
+    ),
+    (
+        "inanimate_metaphor",
+        r"浮き彫りに(?:し|され)|可能にし(?:た|まし|て|ます)",
+        "無生物主語や翻訳調になりやすい表現です。誰が何をして何が起きたかを具体的な動詞で書いてください。",
+    ),
+    (
+        "ai_hedging_closer",
+        r"と言えるでしょう|と言えます",
+        "AI生成文や解説記事に多い結びです。ESでは自身の判断や行動に基づく自然な言い切りに整えてください。",
     ),
 ]
 
@@ -480,6 +490,26 @@ def lint(
     return findings
 
 
+def answer_counts(units: list[tuple[int, str]], limit: int | None = None) -> list[dict[str, object]]:
+    """Return per-answer character counts so multi-question ES files can be checked cleanly."""
+    rows: list[dict[str, object]] = []
+    for index, (first_line, block) in enumerate(units, start=1):
+        stripped = block.strip()
+        raw = len(stripped.replace("\r", "").replace("\n", ""))
+        no_ws = len(re.sub(r"\s+", "", stripped))
+        rows.append(
+            {
+                "answer": index,
+                "line": first_line,
+                "raw_excluding_newlines": raw,
+                "excluding_all_whitespace": no_ws,
+                "within_limit_raw": None if limit is None else raw <= limit,
+                "within_limit_no_whitespace": None if limit is None else no_ws <= limit,
+            }
+        )
+    return rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Japanese ES naturalness review helper")
     parser.add_argument("file", type=Path, help="UTF-8 text or Markdown draft")
@@ -509,6 +539,9 @@ def main() -> int:
         return 1
 
     allow = {item.strip() for item in args.allow.split(",") if item.strip()}
+    clean = visible_text(text)
+    units = answer_units(clean, single=args.single_answer) or [(1, clean)]
+    per_answer = answer_counts(units, limit=args.limit)
     raw_count = len(text.replace("\r", "").replace("\n", ""))
     no_whitespace_count = len(re.sub(r"\s+", "", text))
     result = {
@@ -520,6 +553,7 @@ def main() -> int:
             "within_limit_raw": None if args.limit is None else raw_count <= args.limit,
             "within_limit_no_whitespace": None if args.limit is None else no_whitespace_count <= args.limit,
         },
+        "answers": per_answer,
         "findings": lint(
             text,
             semiconductor=args.semiconductor,
@@ -537,6 +571,16 @@ def main() -> int:
         print(f"characters (excluding whitespace): {counts['excluding_all_whitespace']}")
         if args.limit is not None:
             print(f"limit: {args.limit}")
+        if len(per_answer) >= 2:
+            print("per-answer counts:")
+            for row in per_answer:
+                status = ""
+                if args.limit is not None:
+                    status = " [OK]" if row["within_limit_no_whitespace"] else " [OVER]"
+                print(
+                    f"  - answer {row['answer']} (line {row['line']}): "
+                    f"{row['raw_excluding_newlines']} raw / {row['excluding_all_whitespace']} no-ws{status}"
+                )
         findings = result["findings"]
         print(f"findings: {len(findings)}")
         for finding in findings:

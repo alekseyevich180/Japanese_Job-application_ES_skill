@@ -1,6 +1,5 @@
-# Company Coverage Index
+yan# Company Coverage Index
 
-This index covers company names identified in the user-authorized completed-application folder as of 2026-08-25. It is a routing aid, not a statement of current openings. Verify current legal name, recruiting course, role, product, and strategy before drafting.
 
 ## Semiconductor, electronics, components, and precision technology
 
@@ -91,6 +90,5 @@ This index covers company names identified in the user-authorized completed-appl
 | Kao / 花王 | consumer + role | materials, formulation, product, process, data | Which consumer observation is converted into scientific evidence? |
 | Kirin / キリン | food/life science + role | R&D, process, data, production | Which health/taste/process value and what research mechanism? |
 
-## Source-file handling
-
-Duplicate aliases and dated filenames represent separate application versions, not separate companies. Generic files such as resumes, letters, and unlabelled research drafts are evidence sources but are not company entries. Search the authorized source folder only when the exact historical prompt or applicant fact is needed; do not copy private answers into reusable references.
+## Prior-material handling
+If the applicant maintains a local folder of previously submitted ES, check it before drafting for the same company so target business unit, selling points, and episodes remain consistent; never copy private answers into reusable skill references.

@@ -1,17 +1,11 @@
-# Completed-Application Corpus Findings
+yan# Completed-Application Corpus Findings
 
-This reference summarizes structural observations from the user-authorized `finished` folder. It must not reproduce personal answer text. Re-run the source analysis when the folder materially changes.
+This reference summarizes common structural observations across Japanese technical Entry Sheets and internship applications. Do not copy or reproduce any individual applicant's text.
 
-## Corpus snapshot
+## Typical character-limit distribution
 
-- Research date: 2026-08-25
-- Files inspected: 72 total
-- Markdown files: 70, of which 65 were non-empty
-- Other files: one DOCX and one PDF
-- Explicit character-limit mentions found in Markdown: 343
-- Most frequent limits: 400 characters (76 mentions), 300 (63), 200 (59), 100 (39), and 50 (27)
-
-The corpus is not a statistically representative sample of all Japanese recruiting. It is highly relevant to this applicant because it reflects the companies and technical courses actually considered.
+- Common technical ES limits cluster around 400 characters, 300 characters, 200 characters, 100 characters, and 50-character one-liners.
+- Always confirm the target company's current prompt and exact character-counting convention before drafting.
 
 ## Repeated prompt families
 

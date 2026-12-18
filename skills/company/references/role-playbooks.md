@@ -109,8 +109,8 @@ Emphasize listening, problem definition, experiment or log-based diagnosis, expl
 
 Prefer calibrated claims:
 
-- `研究で培った仮説検証の進め方を活かし、まずは〜の評価業務で着実に知見を蓄えたい。`
-- `〜の経験を土台に、現場の条件や制約を学びながら、〜の改善に貢献したい。`
+- `実験と解析を照合して仮説を検証してきた手順を生かし、まずは〜の評価業務で現場の皆様と共に知見を蓄えたいです。`
+- `〜の経験を土台に、現場の条件や制約を学びながら、関係部署の皆様と共に〜の改善に取り組みたいです。`
 
 Avoid unsupported certainty:
 
