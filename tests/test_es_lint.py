@@ -24,10 +24,10 @@ def categories(text: str, **kwargs) -> set[str]:
 class EsLintTests(unittest.TestCase):
     def test_clean_company_centered_es_has_no_findings(self) -> None:
         draft = (
-            "貴社の成膜装置事業が手掛ける原子層堆積（ALD）工程の均一性向上に携わりたいと考え、志望します。"
-            "中期経営計画で注力する次世代メモリ向け装置では、顧客ごとのプロセス要求とスループットの両立が課題になると認識しています。"
-            "実験と第一原理計算を照合して表面反応の要因を切り分けてきた経験は、初期条件の仮説検証に生かせると考えています。"
-            "入社後はプロセス開発担当として現場の皆様と共に成膜条件の最適化に取り組みたいです。"
+            "貴社の成膜装置事業が手掛ける原子層堆積（ALD）工程の均一性向上に携わりたく、志望します。"
+            "中期経営計画で注力する次世代メモリ向け装置では、顧客ごとのプロセス要求とスループットの両立が課題になると説明会で伺いました。"
+            "実験と第一原理計算を照合して表面反応の要因を切り分けてきた経験は、初期条件の仮説検証に役立ちます。"
+            "入社後はプロセス開発担当として現場の方々と議論しながら、成膜条件の最適化を進めたいです。"
         )
         self.assertEqual(es_lint.lint(draft, semiconductor=True), [])
 
@@ -50,6 +50,15 @@ class EsLintTests(unittest.TestCase):
         cats = categories(draft)
         self.assertIn("inanimate_metaphor", cats)
         self.assertIn("ai_hedging_closer", cats)
+
+    def test_empty_ai_verbs_and_stiff_translationese(self) -> None:
+        draft = (
+            "課題を言語化して深掘りしていきたいと思います。"
+            "この工程ではばらつき管理が課題になると認識しています。改善は不可欠に他なりません。"
+        )
+        cats = categories(draft)
+        self.assertIn("ai_vocabulary", cats)
+        self.assertIn("stiff_translationese", cats)
 
     def test_abbreviation_first_use_and_allow_guard(self) -> None:
         bad = (

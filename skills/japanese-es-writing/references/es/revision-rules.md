@@ -43,8 +43,8 @@ The rules are defaults, not a replacement table. Apply each one where it fits th
 
 | Rule | Example | `es_lint` |
 | --- | --- | --- |
-| Do not use AI-sounding words. Replace them with the concrete action or object. | 不可欠、多角的、非常に重要、培う | `ai_vocabulary` |
-| Avoid inanimate-subject metaphors and essay-style hedging closers; keep the actor (`動作主`) and concrete action clear. | 浮き彫りにした、可能にしました、〜と言えるでしょう | `inanimate_metaphor`, `ai_hedging_closer` |
+| Do not use AI-sounding words or empty verbs. Replace them with the concrete action or object. | 不可欠、多角的、非常に重要、極めて重要、培う、言語化する、深掘りする、〜していきたいと思います | `ai_vocabulary` |
+| Avoid inanimate-subject metaphors, essay-style hedging closers, and stiff template phrasing; keep the actor (`動作主`) and concrete action clear. | 浮き彫りにした、可能にしました、もたらした、〜と言えるでしょう、〜と認識しています、〜に他なりません | `inanimate_metaphor`, `ai_hedging_closer`, `stiff_translationese` |
 | Use 「〜することができました」 at most once per answer, and only for a result that took effort. | | `translationese_can`, `can_overuse` |
 | Use 「AだけでなくB」 or 「AではなくB」 at most once per answer. | | `contrast_mold`, `contrast_overuse` |
 | Across the answers for one company, vary the closing verbs. Do not end every answer with 「〜の大切さを学びました」. Do not start sentences with the same word again and again (「そこで」「その結果」「この経験から」). | 学びました／身につけました／生かしたいです／確かめたいです | `repeated_closing`, `repeated_closing_opening`, `repeated_connective`, `consecutive_opening` |

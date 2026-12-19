@@ -108,6 +108,9 @@ def validate_links(errors: list[str]) -> None:
                 errors.append(f"{path}: referenced path not found -> {ref}")
 
 
+EMOJI_PATTERN = re.compile(r"[\U0001F300-\U0001FAFF]")
+
+
 def validate_hygiene(errors: list[str]) -> None:
     scan_roots = [
         REPO_ROOT / "skills" / "japanese-es-writing",
@@ -122,6 +125,13 @@ def validate_hygiene(errors: list[str]) -> None:
             for pattern in PRIVACY_PATTERNS:
                 if pattern.search(text):
                     errors.append(f"{file}: matched privacy pattern {pattern.pattern!r}")
+
+    for path in SKILL_FILES + AGENT_FILES:
+        text = path.read_text(encoding="utf-8")
+        if EMOJI_PATTERN.search(text):
+            errors.append(f"{path}: decorative emoji found in skill/agent definition")
+        if "—" in text:
+            errors.append(f"{path}: em dash (—) found in skill/agent definition")
 
 
 def main() -> int:

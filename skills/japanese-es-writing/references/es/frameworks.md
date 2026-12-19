@@ -12,7 +12,7 @@ Use this order:
 2. **Company and business anchor**: cite a concrete business unit strategy (e.g., a focus area in the `中期経営計画`), product, or process owned by the target role.
 3. **Role content and concrete pain point**: state what makes this role demanding, grounded in verified official employee interviews, briefings/roundtables, or user-supplied review insights (never fabricated, and never citing review sites).
 4. **Applicant link (optional, at most 1 sentence)**: if mentioning personal research or experience, keep it to one concise sentence matched to the exact same process/stage granularity; do not expand research details here (reserve research depth for 研究概要 and interviews).
-5. **Post-joining action and collaborative closing**: explain how the applicant wants to tackle that work/challenge and close with eagerness to work with the company's people (e.g., 「〜の皆様と共に〜したいです」).
+5. **Post-joining action and natural collaborative closing**: explain how the applicant wants to tackle that work or challenge alongside the company's people (vary wording naturally, such as 「開発や製造の方々と議論しながら〜」「現場の皆さんと連携し〜」「〜の皆様と共に〜」 rather than stamping one stock line).
 
 Avoid:
 
@@ -22,17 +22,16 @@ Avoid:
 - Only saying the company is famous, global, stable, or has good training.
 - Citing OpenWork or口コミ sites in the ES, or fabricating unverified role pain points.
 
-Template:
+Template (example flow, not fixed wording):
 
 ```text
-私は、貴社の[具体的な事業部・製品・工程]で[課題・取り組み]に携わりたいと考え、志望します。
-貴社は[中期経営計画の重点領域や具体的な製品・工程]に注力しており、[その点に惹かれた具体的理由]。
-一方、[職種]の業務では[社員インタビュー・説明会等から把握した具体的な難しさ・課題]が求められると認識しています。
-（任意・1文以内：[実験と計算を照合した経験など具体的な行動]は、[具体的な工程・段階]での原因切り分けに生かせると考えています。）
-入社後は[職種]として[具体的な工程・課題]に向き合い、[部署・現場]の皆様と共に[実現したい価値]に取り組みたいです。
+私は、貴社の[具体的な事業部・製品・工程]で[課題・取り組み]に携わりたく、志望します。
+[中期経営計画の重点領域や具体的な製品・工程]では、[社員インタビュー・説明会等で知った職種の難しさ・制約]が求められると伺いました。
+（任意・1文以内：[実験と計算を照合した経験など具体的な行動]は、[具体的な工程・段階]での原因切り分けに役立ちます。）
+入社後は[職種]として[具体的な工程・課題]に向き合い、[現場・関係部署]の方々と連携しながら[実現したい仕事]を進めたいです。
 ```
 
-Keep 「私は」 in the first sentence only. The last sentence names a process, product, or role of this company plus who the applicant wants to work with, not 「貴社の発展」.
+Keep 「私は」 in the first sentence only. Vary transitions and collaborative phrasing instead of repeating `一方、〜と認識しています` or `〜の皆様と共に` in every answer. The last sentence names a process, product, or role of this company plus who the applicant wants to work with, not 「貴社の発展」.
 
 ## 自己PR
 
@@ -91,14 +90,14 @@ For non-specialist recruiters, avoid dense technical terms unless the user asks 
 
 ## Interview Preparation & Follow-Up (面接想定問答)
 
-When drafting or revising interview Q&A (`interview` operation), keep all facts, episodes, target business units, and selling points consistent with the submitted ES and any existing interview scripts—never swap or fabricate episodes. Even for quieter or introverted applicants, convey clear understanding of the company and genuine eagerness to work with the team.
+When drafting or revising interview Q&A (`interview` operation), keep all facts, episodes, target business units, and selling points consistent with the submitted ES and any existing interview scripts. Never swap or fabricate episodes. Even for quieter or introverted applicants, convey genuine understanding of the company and willingness to work with the team.
 
 ### Structured Interview Categories
 
 1. **Personal Background / "Why" Questions (個人経歴・選択理由)**
    - Scope: undergraduate major, research direction, graduate school, study abroad, university/lab choice.
    - Target length: ~200–300 Japanese characters (~1 minute spoken).
-   - Rule: answer directly and stay strictly consistent with submitted ES and CV chronology.
+   - Rule: answer directly and stay consistent with submitted ES and CV chronology.
 
 2. **Challenges / Difficulties (困難談・ガクチカ深掘り)**
    - Fixed structure: `結論 → 困難 → 仮説 → 検証 → 行動 → 成果 → 学び`.

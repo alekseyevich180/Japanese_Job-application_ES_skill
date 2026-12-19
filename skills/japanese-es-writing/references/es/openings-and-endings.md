@@ -54,12 +54,12 @@ Never write 「多くのことを学びました」 or 「貴重な経験とな�
 ### B. Company link (any prompt when space allows; required for 志望動機)
 
 ```text
-入社後は[職種]として[具体的な工程・課題]に向き合い、[部署・現場]の皆様と共に[実現したい価値・目標]に取り組みたいです。
-貴社でも、[具体的な工程・製品・職種の場面]で[強み]を生かし、関係部署の皆様と共に[貢献内容]を実現したいです。
-この力は、[会社の具体的な課題]にも生かせると考えています。
+入社後は[職種]として[具体的な工程・課題]に向き合い、[現場・開発]の方々と議論しながら[目標]を形にしたいです。
+貴社でも、[具体的な工程・製品・職種の場面]で[強み]を生かし、関係部署の皆さんと連携して[貢献内容]を進めたいです。
+[部署・現場]の皆様と共に、[具体的な製品・課題]の解決に携わりたいです。
 ```
 
-The company part names a specific business unit, process, product, customer problem, or role of this company—never 「貴社の発展」 or 「社会に貢献」 alone. For 志望動機, prefer the pattern `入社後にやりたいこと → 誰と共に` (e.g., 「〜の皆様と共に〜したいです」) to convey understanding of the company and a positive attitude toward working together.
+The company part names a specific business unit, process, product, customer problem, or role of this company, never 「貴社の発展」 or 「社会に貢献」 alone. For 志望動機, pair concrete post-joining work with natural collaborative attitude (`入社後にやりたいこと -> 誰と共に`). Vary the collaborative phrasing across answers instead of stamping the exact same `〜の皆様と共に` line into every prompt.
 
 ### C. Research outlook (研究概要)
 
@@ -108,5 +108,5 @@ Before: [現象の説明]を研究しています。…この経験から、複�
 After:  [応用目的]に向け、[現象]を研究しています。…この経験を通じ、結果が出ないときほど原因を分けて考え、検証を重ねることの大切さを学びました。
 
 Before: 私は研究経験を活かし、高い技術力で業界をリードする貴社の発展に貢献したいと考え志望しました。
-After:  私は、貴社の[事業部]が手掛ける[製品・工程]で[具体的な課題]に向き合いたいと考え、志望します。…入社後は[職種]として[具体的な工程]の条件最適化に携わり、製造・開発の皆様と共に歩留まり向上を実現したいです。
+After:  私は貴社の[事業部]が手掛ける[製品・工程]で[具体的な課題]に向き合いたく、志望します。…入社後は[職種]として[具体的な工程]の条件最適化に携わり、製造や開発の方々と議論しながら歩留まり改善を進めたいです。
 ```

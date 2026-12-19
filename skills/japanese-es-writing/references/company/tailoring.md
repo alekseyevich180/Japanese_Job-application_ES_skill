@@ -23,7 +23,7 @@ Center `志望動機` on the **company**, not on a long summary of the applicant
 specific business unit / strategy / product / process
 -> concrete role content and verified role pain point
 -> [optional, max 1 sentence] applicant evidence matched to the exact same stage
--> post-joining action + collaborative attitude ("〜の皆様と共に〜したいです")
+-> post-joining action + natural collaborative attitude (e.g., 「現場の方々と議論しながら〜」「〜の皆様と共に〜」)
 ```
 
 Example logic (not a reusable template):
@@ -32,22 +32,22 @@ Example logic (not a reusable template):
 中期経営計画で強化する車載向けパワー半導体モジュールの封止・信頼性評価工程
 -> 顧客要求に応じた熱・信頼性制約と量産コストの両立という職種の難しさ
 -> [任意・1文以内] 界面解析で実験と計算を照合した経験を、不良要因の切り分けに生かす
--> 入社後は評価担当として現場の皆様と共に信頼性向上に取り組みたい
+-> 入社後は評価担当として開発や製造の方々と連携しながら信頼性向上に携わりたい
 ```
 
 ## Five Tailoring Rules
 
-1. **Company-Centered 志望動機**: spend the body on the company's business, products, role pain points, and what the applicant wants to do after joining. Do not expand personal research details here—use at most one concise sentence to state what the applicant brings (or omit it entirely), and reserve research depth for 研究概要 and interviews.
+1. **Company-Centered 志望動機**: spend the body on the company's business, products, role pain points, and what the applicant wants to do after joining. Do not expand personal research details here. Use at most one concise sentence to state what the applicant brings (or omit it), and leave research depth for 研究概要 and interviews.
 2. **Do Subtraction (1–2 Selling Points)**: HR scans each ES in seconds. Do not list every strength or experience. Select only the 1–2 selling points that best fit this company's business and culture, and cut everything else.
 3. **Anchor to a Specific Business Unit and Role/Process**: enter through a concrete business unit's strategy (`中期経営計画` priority area), product, or process owned by the target role. Never rely on interchangeable praise such as 「技術力が高い」 or 「業界をリードする」.
 4. **Align Granularity**: when the company side names a concrete business unit or process, the applicant side (if mentioned) must match that granularity by naming the specific stage or task where the experience applies. Never write vague transfers such as 「研究経験を活かしたい」.
-5. **Include Role Pain Points and Collaborative Attitude**: identify concrete pressure points of the target role from official employee interviews, briefings, or user-supplied review notes, pair them with the work content, and state how the applicant intends to address them after joining. Close by showing understanding of the company and readiness to work with its people (e.g., 「〜の皆様と共に〜したいです」).
+5. **Include Role Pain Points and Collaborative Attitude**: identify concrete pressure points of the target role from official employee interviews, briefings, or user-supplied review notes, pair them with the work content, and state how the applicant intends to handle them after joining. Close by showing understanding of the company and readiness to work with its people, varying the wording naturally rather than repeating one stock phrase.
 
 ## Culture Match in Experience Prompts (ガクチカ・失敗経験)
 
 High-frequency prompts such as ガクチカ and 失敗経験 evaluate whether the applicant's thinking style and character fit the company culture (`求める人物像`, `行動指針`, corporate philosophy).
 
-- Keep verified episodes fixed—never invent or swap episodes to chase a company keyword.
+- Keep verified episodes fixed; never invent or swap episodes to chase a company keyword.
 - Select which facet of the real episode to emphasize (e.g., structured root-cause analysis, cross-team alignment, or persistence under ambiguity) based on the company's stated values.
 - Even for quieter or introverted applicants, convey genuine understanding of the company and willingness to collaborate with the team.
 
